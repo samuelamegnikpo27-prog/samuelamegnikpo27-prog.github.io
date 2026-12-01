@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eburnie Trade & Logistics — Import, export and customs clearance in Abidjan</title>
+<meta name="description" content="Import, export and customs clearance from Abidjan: sea, air and road freight, tracking and delivery.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#F5F7FF;--surface:#FFFFFF;--ink:#0E1330;--mute:#52587A;--line:#D5DBF5;--soft:#E3E8FF;--blue:#1433E6;--org:#FF5B2E;--ok:#12A150;
+ --disp:"Bricolage Grotesque","Arial Black",Impact,sans-serif;--body:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+ box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0A0E22;--surface:#121838;--ink:#EEF1FF;--mute:#A3AAD4;--line:#26305F;--soft:#141B40;--ok:#3DD68C}}
+:root[data-theme="dark"]{--bg:#0A0E22;--surface:#121838;--ink:#EEF1FF;--mute:#A3AAD4;--line:#26305F;--soft:#141B40;--ok:#3DD68C}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 70px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.05rem/1.6 var(--body);-webkit-text-size-adjust:100%;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:60}
+a{color:inherit}p{margin:0}
+h1,h2,h3{font-family:var(--disp);margin:0;line-height:1;letter-spacing:-.03em;font-weight:800}
+h2{font-size:clamp(2.2rem,7vw,4.2rem)}
+h3{font-size:1.5rem;letter-spacing:-.02em}
+.wrap{width:100%;max-width:1180px;margin:0 auto;padding:0 20px}
+:focus-visible{outline:3px solid var(--org);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:99px;border:0;background:var(--org);color:#0E1330;font:700 1rem var(--body);text-decoration:none;cursor:pointer;transition:transform .15s}
+.btn:hover{transform:translateY(-3px) rotate(-1deg)}.btn:active{transform:none}
+.btn.ghost{background:transparent;color:inherit;box-shadow:inset 0 0 0 2px currentColor}
+/* En-tête */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:50;background:var(--bg)}
+.bar{display:flex;align-items:center;justify-content:space-between;min-height:64px;gap:12px}
+.logo{font:800 1.5rem var(--disp);letter-spacing:-.04em;text-decoration:none}
+.logo i{display:inline-block;width:.6em;height:.6em;background:var(--org);border-radius:50%;margin-left:3px}
+nav{display:none;gap:28px;font-weight:700}
+nav a{text-decoration:none;padding:6px 0}nav a:hover{box-shadow:inset 0 -3px var(--org)}
+.tools{display:flex;gap:8px;align-items:center}
+.ib{width:46px;height:46px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);font-size:1.1rem;cursor:pointer}
+.tools .btn{display:none;min-height:46px}
+@media (min-width:640px){.tools .btn{display:inline-flex}}
+@media (min-width:880px){nav{display:flex}.burger{display:none}}
+@media (max-width:879px){nav.open{display:flex;flex-direction:column;gap:0;position:fixed;inset:calc(64px + env(safe-area-inset-top,0px)) 0 0 0;background:var(--blue);color:#fff;padding:20px;overflow:auto}nav.open a{font:800 2.4rem var(--disp);padding:14px 0;letter-spacing:-.03em;border-bottom:1px solid rgba(255,255,255,.25)}}
+/* Hero */
+.hero{background:var(--blue);color:#fff;padding:56px 0 0;overflow:hidden}
+h1{font-size:clamp(3rem,12.5vw,8.6rem);line-height:.92;letter-spacing:-.045em}
+.hero p.lead{max-width:44ch;font-size:1.2rem;margin:28px 0 30px;color:#D6DDFF}
+.cta{display:flex;flex-wrap:wrap;gap:12px;padding-bottom:56px}
+.mq{background:var(--org);color:#0E1330;overflow:hidden;white-space:nowrap;padding:14px 0;font:800 1.5rem var(--disp);letter-spacing:-.02em}
+.mq div{display:inline-block;animation:mq 38s linear infinite}
+.mq span{margin:0 18px}.mq b{font-weight:800;opacity:.5}
+@keyframes mq{to{transform:translateX(-50%)}}
+section{padding:80px 0}
+.sh{margin-bottom:36px;max-width:22ch}
+/* Planificateur */
+#plan{background:var(--soft)}
+.pl{display:grid;gap:28px;background:var(--surface);border-radius:28px;padding:24px}
+@media (min-width:900px){.pl{grid-template-columns:1fr 1.1fr;padding:44px;gap:48px}}
+.seg{display:inline-flex;background:var(--soft);border-radius:99px;padding:5px;margin-bottom:22px}
+.seg button{border:0;background:transparent;color:var(--ink);font:700 1rem var(--body);min-height:44px;padding:0 24px;border-radius:99px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
+.lab{font-weight:700;margin:20px 0 10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:46px;padding:0 20px;border-radius:99px;border:2px solid var(--line);background:transparent;color:var(--ink);font:700 1rem var(--body);cursor:pointer;transition:border-color .15s}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed="true"]{background:var(--blue);border-color:var(--blue);color:#fff}
+input[type=range]{width:100%;accent-color:var(--org);height:36px}
+.vol{display:flex;justify-content:space-between;font-weight:700}
+.out{background:var(--blue);color:#fff;border-radius:20px;padding:26px;display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+.out .big{font:800 clamp(2.4rem,8vw,3.8rem) var(--disp);line-height:.95;letter-spacing:-.04em}
+.out .big.pop,.out .rt.pop{animation:pop .35s}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.out small{color:#C4CFFF;font-size:.95rem;display:block}
+.route{position:relative;height:30px}
+.route::before{content:"";position:absolute;left:8px;right:8px;top:14px;border-top:3px dashed rgba(255,255,255,.5)}
+.route u,.route s{position:absolute;top:6px;width:18px;height:18px;border-radius:50%;background:#fff}
+.route u{left:0}.route s{right:0;background:var(--org)}
+.route i{position:absolute;top:3px;left:0;width:24px;height:24px;border-radius:8px;background:var(--org);animation:go var(--t,4s) ease-in-out infinite alternate}
+@keyframes go{to{left:calc(100% - 24px)}}
+/* Services */
+.bento{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.tile{border-radius:24px;padding:24px;background:var(--surface);border:2px solid var(--line);display:flex;flex-direction:column;gap:10px;transition:transform .2s}
+.tile:hover{transform:translateY(-5px)}
+.tile p{color:var(--mute);font-size:.98rem}
+.tile.x,.tile.m{grid-column:span 2;min-height:260px;justify-content:space-between;border:0}
+.tile.x{background:var(--org);color:#0E1330}.tile.m{background:var(--blue);color:#fff}
+.tile.x h3,.tile.m h3{font-size:clamp(2.2rem,6vw,3.6rem);letter-spacing:-.04em}
+.tags{display:flex;flex-wrap:wrap;gap:8px;padding:0;margin:0;list-style:none}
+.tags li{padding:6px 14px;border-radius:99px;background:rgba(255,255,255,.2);font-weight:700;font-size:.95rem}
+.tile.x .tags li{background:rgba(14,19,48,.14)}
+.tile.k{background:var(--ink);color:var(--bg);border:0}.tile.k p{color:inherit;opacity:.75}
+.tile.s{background:var(--soft);border:0}
+@media (min-width:880px){.bento{grid-template-columns:repeat(12,1fr)}.tile.x{grid-column:span 7}.tile.m{grid-column:span 5}.tile{grid-column:span 3}}
+/* Suivi */
+#suivi{background:var(--ink);color:var(--bg)}
+#suivi h2{color:inherit}
+.tf{display:flex;flex-wrap:wrap;gap:10px;max-width:640px}
+input,textarea{font:inherit;color:var(--ink);background:var(--surface);border:2px solid var(--line);border-radius:14px;padding:13px 16px;width:100%;min-height:52px}
+.tf input{flex:1 1 220px;width:auto;border-color:transparent}
+.hint{margin-top:12px;font-size:.92rem;opacity:.8}
+.hint button{background:none;border:0;color:inherit;font:700 .92rem var(--body);text-decoration:underline;cursor:pointer;padding:6px 4px}
+.err{color:#FF8A6B;font-weight:700;min-height:1.4em;margin-top:8px}
+.tl{position:relative;display:flex;justify-content:space-between;margin-top:36px;padding-top:6px}
+.tl::before,.tl .fill{content:"";position:absolute;left:12px;right:12px;top:18px;height:6px;border-radius:3px;background:rgba(255,255,255,.18)}
+.tl .fill{right:auto;width:0;background:var(--org);transition:width 1.1s cubic-bezier(.3,.7,.2,1)}
+.nd{position:relative;flex:1;text-align:center;font-size:.78rem;font-weight:700;opacity:.55;transition:opacity .4s}
+.nd::before{content:"";display:block;width:26px;height:26px;border-radius:50%;margin:0 auto 8px;background:var(--ink);border:4px solid #3A416B;position:relative}
+.nd.on{opacity:1}.nd.on::before{background:var(--org);border-color:var(--org)}
+.nd:first-child::before{margin-left:0}.nd:last-child::before{margin-right:0}
+.nd:first-child{text-align:left}.nd:last-child{text-align:right}
+.st{font:800 clamp(1.6rem,5vw,2.4rem) var(--disp);letter-spacing:-.03em;margin-top:26px;min-height:1.2em}
+.demo{font-size:.85rem;opacity:.65;margin-top:6px}
+/* Procédure */
+ol.proc{list-style:none;margin:0;padding:0;display:grid;gap:0;counter-reset:s}
+ol.proc li{counter-increment:s;padding:22px 0;border-top:3px solid var(--ink)}
+ol.proc li::before{content:counter(s);display:block;font:800 4.6rem var(--disp);line-height:.9;color:var(--blue);letter-spacing:-.05em}
+ol.proc h3{margin:8px 0 6px}ol.proc p{color:var(--mute)}
+@media (min-width:880px){ol.proc{grid-template-columns:repeat(4,1fr);gap:28px}}
+/* Contact */
+#devis{background:var(--blue);color:#fff}
+.ct{display:grid;gap:36px}
+@media (min-width:900px){.ct{grid-template-columns:1fr 1fr;gap:64px;align-items:start}}
+#devis h2{font-size:clamp(2.6rem,9vw,5.6rem)}
+.ct .info{margin-top:26px;display:grid;gap:12px;color:#D6DDFF}.ct .info b{color:#fff}
+form.q{display:grid;gap:14px;background:var(--surface);color:var(--ink);padding:24px;border-radius:28px}
+label{display:grid;gap:6px;font-weight:700}
+textarea{min-height:130px;resize:vertical}
+form.q .err{color:#C0341A;margin:0;min-height:0}
+[aria-invalid="true"]{border-color:#C0341A}
+.status{font-weight:700;color:var(--ok)}
+footer{background:var(--ink);color:var(--bg);padding:36px 0}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 32px;justify-content:space-between;opacity:.85;font-size:.95rem}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.mq div,.route i{animation:none}.pop{animation:none!important}.btn,.tile,.tl .fill{transition:none}.btn:hover,.tile:hover{transform:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap bar">
+ <a class="logo" href="#top" aria-label="Eburnie, home">Eburnie<i></i></a>
+ <nav id="nav" aria-label="Main navigation"><a href="#plan">Plan</a><a href="#services">Services</a><a href="#suivi">Tracking</a><a href="#devis">Contact</a></nav>
+ <div class="tools"><button class="ib" id="th" type="button" aria-label="Switch theme">◐</button><a class="btn" href="#devis">Get a quote</a><button class="ib burger" id="bg" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu">☰</button></div>
+</div></header>
+
+<main id="top">
+<div class="hero">
+ <div class="wrap">
+  <h1>Import.<br>Export.<br>We handle the rest.</h1>
+  <p class="lead">Eburnie Trade & Logistics arranges sea, air and road freight for your cargo from Abidjan, customs clearance included.</p>
+  <div class="cta"><a class="btn" href="#plan">Plan my shipment</a><a class="btn ghost" href="#suivi">Track a shipment</a></div>
+ </div>
+ <div class="mq" aria-hidden="true"><div id="mq"></div></div>
+</div>
+
+<section id="plan"><div class="wrap">
+ <h2 class="sh">Plan your shipment in 10 seconds</h2>
+ <div class="pl">
+  <div>
+   <div class="seg" role="group" aria-label="Type of operation"><button type="button" data-d="Exporter" aria-pressed="true">Export</button><button type="button" data-d="Importer" aria-pressed="false">Import</button></div>
+   <div class="lab" id="l1">Destination</div>
+   <div class="chips" id="lanes" role="group" aria-labelledby="l1"></div>
+   <div class="lab vol"><label for="vol" style="display:inline">Volume</label><span id="vt"></span></div>
+   <input id="vol" type="range" min="1" max="10" value="2">
+  </div>
+  <div class="out" aria-live="polite">
+   <div><small>Your route</small><div class="big" id="r1"></div></div>
+   <div class="route" aria-hidden="true"><u></u><i id="ship"></i><s></s></div>
+   <div><small>Estimated transit time</small><div class="big rt" id="r2"></div></div>
+   <small id="r3"></small>
+   <button class="btn" id="go" type="button">Get my quote</button>
+  </div>
+ </div>
+</div></section>
+
+<section id="services"><div class="wrap">
+ <h2 class="sh">What we move</h2>
+ <div class="bento">
+  <div class="tile x"><h3>Export</h3><ul class="tags"><li>Cocoa</li><li>Coffee</li><li>Cashew nuts</li><li>Rubber</li><li>Palm oil</li><li>Timber</li></ul></div>
+  <div class="tile m"><h3>Import</h3><ul class="tags"><li>Construction equipment</li><li>Vehicles</li><li>Home appliances</li><li>Rice and food</li></ul></div>
+  <div class="tile k"><h3>Customs clearance</h3><p>Declarations, duties and taxes, and dealings with the port and customs.</p></div>
+  <div class="tile s"><h3>Consolidation</h3><p>Small volume? Share a container and pay only for the space you use.</p></div>
+  <div class="tile"><h3>Warehousing</h3><p>Secure storage in Abidjan before shipping or delivery.</p></div>
+  <div class="tile k"><h3>Insurance</h3><p>Your goods covered from end to end.</p></div>
+ </div>
+</div></section>
+
+<section id="suivi"><div class="wrap">
+ <h2 class="sh">Where is your cargo?</h2>
+ <form class="tf" id="tf" novalidate><input id="tn" aria-label="Shipment or container number" placeholder="Shipment or container number" autocomplete="off"><button class="btn" type="submit">Track</button></form>
+ <p class="hint">Try: <button type="button" data-ex="EBT-240817">EBT-240817</button><button type="button" data-ex="MSKU4821937">MSKU4821937</button></p>
+ <div class="err" id="te" role="alert"></div>
+ <div class="tl" id="tl"></div>
+ <div class="st" id="st" aria-live="polite"></div>
+ <p class="demo">Demo: the steps shown are simulated.</p>
+</div></section>
+
+<section id="procedure"><div class="wrap">
+ <h2 class="sh">Four steps, one point of contact</h2>
+ <ol class="proc">
+  <li><h3>Quote</h3><p>You describe your cargo. We reply within 24 business hours.</p></li>
+  <li><h3>Documents</h3><p>Invoice, packing list, certificates and customs declaration: we prepare everything.</p></li>
+  <li><h3>Transport</h3><p>We book the freight and update you at every step.</p></li>
+  <li><h3>Delivery</h3><p>Customs clearance on arrival, then delivery to the address of your choice.</p></li>
+ </ol>
+</div></section>
+
+<section id="devis"><div class="wrap ct">
+ <div>
+  <h2>Let’s talk about your cargo.</h2>
+  <div class="info"><p><b>Address</b><br>Port area, Vridi, Abidjan, Côte d’Ivoire</p><p><b>Phone</b><br>+225 00 00 00 00 00</p><p><b>Email</b><br>contact@eburnie-trade.example</p><p><b>Hours</b><br>Monday to Friday, 8 am to 5 pm</p></div>
+ </div>
+ <form class="q" id="qf" novalidate>
+  <label>Name<input name="nom" autocomplete="name" required aria-describedby="e1"><span class="err" id="e1"></span></label>
+  <label>Phone or email<input name="ct" autocomplete="email" required aria-describedby="e2"><span class="err" id="e2"></span></label>
+  <label>Your cargo<textarea name="msg" required aria-describedby="e3" placeholder="Goods, volume, destination, desired date"></textarea><span class="err" id="e3"></span></label>
+  <button class="btn" type="submit">Send my request</button>
+  <div class="status" id="qs" role="status"></div>
+ </form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>© <span id="yr"></span> Eburnie Trade & Logistics, Abidjan</span><span>Import, export, customs clearance</span></div></footer>
+
+<script>
+const $=s=>document.querySelector(s);
+$("#yr").textContent=new Date().getFullYear();
+const W=["Cocoa","Coffee","Cashew nuts","Rubber","Construction equipment","Vehicles","Home appliances","Rice","Palm oil","Timber"];
+const mq=W.map(w=>`<span>${w}</span><b>✦</b>`).join("");$("#mq").innerHTML=mq+mq;
+/* Thème et menu */
+let dk=matchMedia("(prefers-color-scheme: dark)").matches;
+$("#th").onclick=()=>{dk=!dk;document.documentElement.dataset.theme=dk?"dark":"light"};
+const nav=$("#nav"),bg=$("#bg"),setM=o=>{nav.classList.toggle("open",o);bg.setAttribute("aria-expanded",o);bg.textContent=o?"✕":"☰";document.body.style.overflow=o?"hidden":""};
+bg.onclick=()=>setM(!nav.classList.contains("open"));
+nav.onclick=e=>{if(e.target.closest("a"))setM(false)};
+addEventListener("keydown",e=>{if(e.key==="Escape")setM(false)});
+/* Planificateur */
+const L={Exporter:[["Rotterdam","Sea","18 to 24 days",22],["Ouagadougou","Road","3 to 5 days",5],["Bamako","Road","4 to 7 days",7]],
+ Importer:[["Shanghai","Sea","30 to 40 days",35],["Istanbul","Sea","20 to 28 days",24],["Dubaï","Air","3 to 5 days",4]]};
+let dir="Exporter",li=0;
+const pop=e=>{e.classList.remove("pop");void e.offsetWidth;e.classList.add("pop")};
+function lanes(){$("#lanes").innerHTML=L[dir].map((l,i)=>`<button class="chip" type="button" data-i="${i}" aria-pressed="${i===li}">${l[0]}</button>`).join("")}
+function info(){
+ const l=L[dir][li],n=+$("#vol").value,air=l[1]==="Air",u=air?(n>1?"pallets":"pallet"):(n>1?"20-foot containers":"20-foot container");
+ return{l,n,u,air,route:dir==="Exporter"?`Abidjan → ${l[0]}`:`${l[0]} → Abidjan`}}
+function plan(){
+ const{l,n,u,air,route}=info();
+ $("#vt").textContent=`${n} ${u}`;
+ $("#r1").textContent=route;$("#r2").textContent=l[2];
+ $("#r3").textContent=`${l[1]} freight, customs clearance not included. `+(n===1&&!air?"For a single container, consolidation may cost less.":"Volume suited to dedicated freight.");
+ $("#ship").style.setProperty("--t",Math.max(2,Math.min(7,l[3]/5))+"s");
+ pop($("#r1"));pop($("#r2"));
+}
+document.querySelector(".seg").onclick=e=>{const b=e.target.closest("button");if(!b)return;dir=b.dataset.d;li=0;document.querySelectorAll(".seg button").forEach(x=>x.setAttribute("aria-pressed",x===b));lanes();plan()};
+$("#lanes").onclick=e=>{const b=e.target.closest("button");if(!b)return;li=+b.dataset.i;lanes();plan()};
+$("#vol").oninput=plan;
+$("#go").onclick=()=>{
+ const{l,n,u,route}=info(),f=$("#qf");
+ f.elements.msg.value=`Hello, I would like to ${dir==="Exporter"?"export":"import"} ${n} ${u} (${route}, ${l[1].toLowerCase()} freight). Please send me a quote.`;
+ $("#devis").scrollIntoView({behavior:"smooth"});setTimeout(()=>f.elements.nom.focus({preventScroll:true}),700)};
+lanes();plan();
+/* Suivi (démonstration) */
+const ST=["Registered","Documents","Loaded","In transit","Customs","Delivered"],LONG=["Shipment registered","Documents approved","Loaded at port","In transit","Customs clearance on arrival","Delivered"];
+$("#tl").innerHTML='<div class="fill" id="fl"></div>'+ST.map(s=>`<div class="nd">${s}</div>`).join("");
+$("#tf").addEventListener("submit",e=>{
+ e.preventDefault();
+ const v=$("#tn").value.trim(),nd=[...document.querySelectorAll(".nd")];
+ if(v.length<4){$("#te").textContent="Enter at least 4 characters, for example EBT-240817.";$("#tn").setAttribute("aria-invalid","true");return}
+ $("#te").textContent="";$("#tn").removeAttribute("aria-invalid");
+ let h=0;for(const c of v.toUpperCase())h=(h*31+c.charCodeAt(0))%997;
+ const n=h%6+1;
+ $("#fl").style.width=`calc((100% - 24px) * ${(n-1)/5})`;
+ nd.forEach((x,i)=>setTimeout(()=>x.classList.toggle("on",i<n),matchMedia("(prefers-reduced-motion: reduce)").matches?0:i*160));
+ $("#st").textContent=n===6?"Delivered: the cargo has arrived.":`Step ${n} of 6: ${LONG[n-1]}`;
+});
+document.querySelectorAll("[data-ex]").forEach(b=>b.onclick=()=>{$("#tn").value=b.dataset.ex;$("#tf").dispatchEvent(new Event("submit",{cancelable:true}))});
+/* Devis : ouvre l’application e-mail avec le message pré-rempli */
+const MAIL="contact@eburnie-trade.example"; /* Replace with your real address */
+$("#qf").addEventListener("submit",e=>{
+ e.preventDefault();
+ const f=e.target,d=Object.fromEntries(new FormData(f));let bad=null;
+ [["nom","e1","Please enter your name."],["ct","e2","Please enter a phone number or email."],["msg","e3","Please describe your cargo."]].forEach(([k,id,m])=>{
+  const el=f.elements[k],empty=!d[k].trim();$("#"+id).textContent=empty?m:"";
+  if(empty){el.setAttribute("aria-invalid","true");if(!bad)bad=el}else el.removeAttribute("aria-invalid")});
+ if(bad){bad.focus();$("#qs").textContent="";return}
+ $("#qs").textContent="Your email app is opening with the request filled in. Send it to finish.";
+ location.href=`mailto:${MAIL}?subject=${encodeURIComponent("Quote request")}&body=${encodeURIComponent(`Name: ${d.nom}\nContact: ${d.ct}\n\n${d.msg}`)}`;
+});
+</script>
+</body>
+</html>

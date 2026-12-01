@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Boutik – ta boutique, tes commandes sur WhatsApp</title>
+<style>
+:root{--bg:#f4f6fb;--surf:#fff;--ink:#12162b;--mute:#5b6280;--line:#dde1ee;--brand:#23307a;--on-brand:#fff;--acc:#f5b21a;--wa:#178a45;--pat:rgba(255,255,255,.13);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1124;--surf:#181c36;--ink:#eef0fa;--mute:#9aa1c4;--line:#2a3058;--brand:#8c9bff;--on-brand:#0e1124;--wa:#3ecb7a;--pat:rgba(14,17,36,.14);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1124;--surf:#181c36;--ink:#eef0fa;--mute:#9aa1c4;--line:#2a3058;--brand:#8c9bff;--on-brand:#0e1124;--wa:#3ecb7a;--pat:rgba(14,17,36,.14);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.top{background-color:var(--brand);background-image:radial-gradient(circle at 50% 50%,transparent 0 7px,var(--pat) 7px 10px,transparent 10px 15px,var(--pat) 15px 17px,transparent 17px);background-size:34px 34px;color:var(--on-brand);padding:22px 18px 18px}
+.top h1{margin:0;font-size:1.9rem;font-weight:850;letter-spacing:-.03em;line-height:1.1}
+.top p{margin:4px 0 0;opacity:.85;font-size:.95rem}
+.tabs{display:flex;gap:8px;margin-top:16px}
+.tabs button{flex:1;padding:10px;border:2px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:inherit;font-weight:700;cursor:pointer}
+.tabs button.on{background:var(--acc);border-color:var(--acc);color:#12162b}
+main{max-width:760px;margin:0 auto;padding:18px 16px 60px}
+h2{font-size:1.25rem;margin:26px 0 10px;letter-spacing:-.01em}
+.card{background:var(--surf);border:1px solid var(--line);border-radius:14px;padding:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.tile{padding:0;overflow:hidden;display:flex;flex-direction:column}
+.pic{height:96px;display:grid;place-items:center;font-size:2.8rem}
+.tile .b{padding:10px 12px 12px;display:flex;flex-direction:column;gap:2px;flex:1}
+.tile .n{font-weight:700}.tile .d{color:var(--mute);font-size:.85rem}
+.price{font-weight:800;margin-top:auto;padding-top:6px}
+.stock{font-size:.78rem;color:var(--mute)}
+button.act{border:0;border-radius:10px;padding:10px 12px;font:inherit;font-weight:700;cursor:pointer;background:var(--brand);color:var(--on-brand)}
+button.act:disabled{opacity:.4;cursor:not-allowed}
+button.wa{background:var(--wa);color:#fff;width:100%;padding:14px;font-size:1.05rem}
+button.ghost{background:transparent;color:var(--mute);border:1px solid var(--line)}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+label{display:block;font-weight:600;font-size:.9rem;margin:10px 0 4px}
+input,textarea{width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit}
+.row{display:flex;gap:10px}.row>*{flex:1}
+.line{display:flex;align-items:center;gap:10px;padding:8px 0;border-bottom:1px solid var(--line)}
+.line:last-child{border-bottom:0}.line .g{flex:1;min-width:0}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--surf);color:var(--ink);font-size:1.1rem;cursor:pointer}
+.total{display:flex;justify-content:space-between;font-weight:800;font-size:1.1rem;padding:12px 0}
+.empty{text-align:center;padding:30px 16px;color:var(--mute)}
+.note{color:var(--mute);font-size:.85rem;margin-top:14px}
+.stockin{width:72px}
+@media (prefers-reduced-motion:no-preference){button.act:active{transform:scale(.97)}}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1 id="title">Boutik</h1>
+  <p id="sub">Ta boutique en ligne, tes commandes sur WhatsApp</p>
+  <nav class="tabs" aria-label="Navigation">
+    <button id="t-shop" onclick="go('shop')">Boutique</button>
+    <button id="t-seller" onclick="go('seller')">Espace vendeur</button>
+  </nav>
+</header>
+<main id="app"></main>
+<script>
+var S={shop:{name:"",phone:""},products:[],orders:[]},cart={},cust="",view="shop";
+try{var raw=localStorage.getItem("boutik");if(raw){S=Object.assign(S,JSON.parse(raw))}}catch(e){}
+function save(){try{localStorage.setItem("boutik",JSON.stringify(S))}catch(e){}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function fmt(n){return Number(n).toLocaleString("fr-FR")+" FCFA"}
+function find(id){return S.products.find(function(p){return String(p.id)===String(id)})}
+var tints=["#ffd9a8","#c9e4ff","#d8f2c9","#ffc9d6","#e3d4ff","#fff0a3"];
+function go(v){view=v;render();window.scrollTo(0,0)}
+function render(){
+  document.getElementById("t-shop").className=view==="shop"?"on":"";
+  document.getElementById("t-seller").className=view==="seller"?"on":"";
+  document.getElementById("title").textContent=S.shop.name||"Boutik";
+  document.title=(S.shop.name||"Boutik")+" – commandes sur WhatsApp";
+  document.getElementById("app").innerHTML=view==="shop"?shopView():sellerView();
+}
+function shopView(){
+  if(!S.products.length){
+    return '<div class="card empty"><p><strong>Cette boutique est vide.</strong><br>Ajoute ton premier produit dans l’espace vendeur.</p><button class="act" onclick="go(\'seller\')">Ajouter un produit</button></div>';
+  }
+  var h='<h2>Nos produits</h2><div class="grid">';
+  S.products.forEach(function(p,i){
+    var inCart=cart[p.id]||0,out=p.stock<=inCart;
+    h+='<div class="card tile"><div class="pic" style="background:'+tints[i%tints.length]+'">'+esc(p.emoji||"🛍️")+'</div><div class="b"><div class="n">'+esc(p.name)+'</div>'+(p.desc?'<div class="d">'+esc(p.desc)+'</div>':'')+'<div class="price">'+fmt(p.price)+'</div><div class="stock">'+(p.stock>0?p.stock+' en stock':'Épuisé')+'</div><button class="act" style="margin-top:8px" '+(out?'disabled':'')+' onclick="add(\''+p.id+'\')">'+(p.stock<=0?'Épuisé':'Ajouter au panier')+'</button></div></div>';
+  });
+  h+='</div><h2>Mon panier</h2>'+cartView();
+  return h;
+}
+function cartLines(){
+  return Object.keys(cart).map(function(id){var p=find(id);return p?{p:p,q:cart[id]}:null}).filter(Boolean);
+}
+function cartView(){
+  var L=cartLines();
+  if(!L.length)return '<div class="card empty">Ton panier est vide. Ajoute un produit pour commander.</div>';
+  var total=0,h='<div class="card">';
+  L.forEach(function(l){
+    total+=l.p.price*l.q;
+    h+='<div class="line"><div class="g"><strong>'+esc(l.p.name)+'</strong><br><span class="stock">'+fmt(l.p.price)+'</span></div><div class="qty"><button aria-label="Retirer un" onclick="chg(\''+l.p.id+'\',-1)">−</button><span>'+l.q+'</span><button aria-label="Ajouter un" onclick="chg(\''+l.p.id+'\',1)">+</button></div></div>';
+  });
+  h+='<div class="total"><span>Total</span><span>'+fmt(total)+'</span></div>';
+  h+='<label for="cust">Ton nom (facultatif)</label><input id="cust" value="'+esc(cust)+'" oninput="cust=this.value" autocomplete="name"><div style="height:12px"></div>';
+  if(!S.shop.phone)h+='<p class="note">Le vendeur doit d’abord enregistrer son numéro WhatsApp dans l’espace vendeur.</p>';
+  h+='<button class="act wa" '+(S.shop.phone?'':'disabled')+' onclick="order()">Commander sur WhatsApp</button></div>';
+  return h;
+}
+function add(id){var p=find(id);if(!p)return;cart[id]=Math.min((cart[id]||0)+1,p.stock);render()}
+function chg(id,d){var p=find(id);if(!p)return;var q=(cart[id]||0)+d;if(q<=0)delete cart[id];else cart[id]=Math.min(q,p.stock);render()}
+function order(){
+  var L=cartLines();if(!L.length||!S.shop.phone)return;
+  var total=L.reduce(function(t,l){return t+l.p.price*l.q},0);
+  var txt="Bonjour, je souhaite commander :\n"+L.map(function(l){return "• "+l.q+" × "+l.p.name+" ("+fmt(l.p.price*l.q)+")"}).join("\n")+"\nTotal : "+fmt(total)+(cust?"\nNom : "+cust:"");
+  L.forEach(function(l){l.p.stock=Math.max(0,l.p.stock-l.q)});
+  S.orders.unshift({d:new Date().toISOString(),c:cust,t:total,l:L.map(function(l){return l.q+" × "+l.p.name})});
+  save();cart={};
+  window.open("https://wa.me/"+S.shop.phone.replace(/\D/g,"")+"?text="+encodeURIComponent(txt),"_blank");
+  render();
+}
+function sellerView(){
+  var h='<h2 style="margin-top:0">Ma boutique</h2><div class="card"><label for="sn">Nom de la boutique</label><input id="sn" value="'+esc(S.shop.name)+'" placeholder="Ex : Chez Awa Mode"><label for="sp">Numéro WhatsApp (avec l’indicatif, sans +)</label><input id="sp" inputmode="numeric" value="'+esc(S.shop.phone)+'" placeholder="Ex : 2250700000000"><div style="height:12px"></div><button class="act" onclick="saveShop()">Enregistrer la boutique</button></div>';
+  h+='<h2>Ajouter un produit</h2><div class="card"><div class="row"><div style="flex:0 0 80px"><label for="pe">Icône</label><input id="pe" value="🛍️" maxlength="4"></div><div><label for="pn">Nom du produit</label><input id="pn" placeholder="Ex : Pagne wax 6 yards"></div></div><div class="row"><div><label for="pp">Prix (FCFA)</label><input id="pp" type="number" inputmode="numeric" min="0"></div><div><label for="ps">Stock</label><input id="ps" type="number" inputmode="numeric" min="0" value="1"></div></div><label for="pd">Description (facultatif)</label><input id="pd" placeholder="Ex : Coton, motifs variés"><div style="height:12px"></div><button class="act" onclick="addProduct()">Ajouter le produit</button><p id="err" class="note" role="alert"></p></div>';
+  h+='<h2>Mes produits ('+S.products.length+')</h2>';
+  if(!S.products.length)h+='<div class="card empty">Aucun produit pour l’instant. Ajoute-en un ci-dessus.</div>';
+  else{h+='<div class="card">';S.products.forEach(function(p){
+    h+='<div class="line"><div class="g"><strong>'+esc(p.emoji||"🛍️")+' '+esc(p.name)+'</strong><br><span class="stock">'+fmt(p.price)+'</span></div><input class="stockin" type="number" min="0" value="'+p.stock+'" aria-label="Stock de '+esc(p.name)+'" onchange="setStock(\''+p.id+'\',this.value)"><button class="act ghost" onclick="del(\''+p.id+'\')">Supprimer</button></div>';
+  });h+='</div>'}
+  h+='<h2>Commandes envoyées ('+S.orders.length+')</h2>';
+  if(!S.orders.length)h+='<div class="card empty">Les commandes envoyées par WhatsApp apparaîtront ici.</div>';
+  else{h+='<div class="card">';S.orders.slice(0,30).forEach(function(o){
+    h+='<div class="line"><div class="g"><strong>'+fmt(o.t)+'</strong>'+(o.c?' – '+esc(o.c):'')+'<br><span class="stock">'+esc(o.l.join(", "))+'</span></div><span class="stock">'+new Date(o.d).toLocaleDateString("fr-FR")+'</span></div>';
+  });h+='</div>'}
+  h+='<p class="note">Dans cette version de démonstration, les données sont enregistrées sur cet appareil. Pour partager une boutique avec de vrais clients, il faudra une base de données en ligne.</p>';
+  return h;
+}
+function saveShop(){
+  S.shop.name=document.getElementById("sn").value.trim();
+  S.shop.phone=document.getElementById("sp").value.replace(/\D/g,"");
+  save();render();
+}
+function addProduct(){
+  var n=document.getElementById("pn").value.trim(),pr=Number(document.getElementById("pp").value),st=parseInt(document.getElementById("ps").value,10),err=document.getElementById("err");
+  if(!n){err.textContent="Indique le nom du produit.";return}
+  if(!(pr>=0)||document.getElementById("pp").value===""){err.textContent="Indique un prix en FCFA.";return}
+  S.products.push({id:Date.now(),emoji:document.getElementById("pe").value.trim()||"🛍️",name:n,price:pr,stock:isNaN(st)?0:Math.max(0,st),desc:document.getElementById("pd").value.trim()});
+  save();render();
+}
+function setStock(id,v){var p=find(id);if(!p)return;p.stock=Math.max(0,parseInt(v,10)||0);if(cart[id]>p.stock){if(p.stock)cart[id]=p.stock;else delete cart[id]}save();render()}
+function del(id){S.products=S.products.filter(function(p){return String(p.id)!==String(id)});delete cart[id];save();render()}
+render();
+</script>
+</body>
+</html>

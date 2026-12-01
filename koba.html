@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Kôba — Objets faits main d’Abidjan</title>
+<meta name="description" content="Sacs, bijoux et objets de maison faits main par des artisans ivoiriens. Livraison partout en Côte d’Ivoire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Schibsted+Grotesk:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f1f3ee;--ink:#141a4a;--mute:#4f5578;--line:rgba(20,26,74,.2);--surf:#fff;--btn:#1c2573;--bi:#fff;--sun:#f4b73a;--red:#b3242a;--ok:#17703a;--ff:"Bricolage Grotesque",Georgia,sans-serif;--fb:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1233;--ink:#eef0f7;--mute:#a7addb;--line:rgba(238,240,247,.2);--surf:#171c52;--btn:#f4b73a;--bi:#141a4a;--red:#ff7a6e;--ok:#5fd18a}}
+:root[data-theme="dark"]{--bg:#0e1233;--ink:#eef0f7;--mute:#a7addb;--line:rgba(238,240,247,.2);--surf:#171c52;--btn:#f4b73a;--bi:#141a4a;--red:#ff7a6e;--ok:#5fd18a}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 72px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1.0625rem/1.6 var(--fb);-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px;border-radius:4px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:50}.skip:focus{left:8px}
+.wrap{width:min(1200px,100% - 2.5rem);margin-inline:auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:68px;gap:1rem}
+.logo{font:800 1.9rem var(--ff);letter-spacing:-.05em;text-decoration:none}
+nav ul{display:flex;gap:2rem;list-style:none;margin:0;padding:0}
+nav a{text-decoration:none;font-weight:600}nav a:hover{text-decoration:underline;text-underline-offset:6px;text-decoration-thickness:2px}
+.tools{display:flex;gap:.5rem;align-items:center}
+.cartbtn,.menu,.x{position:relative;display:inline-flex;align-items:center;gap:.5rem;height:44px;padding:0 .9rem;border:1.5px solid var(--ink);border-radius:8px;background:none;color:var(--ink);font:700 .95rem var(--fb);cursor:pointer;transition:background .2s,color .2s}
+.cartbtn:hover,.menu:hover,.x:hover{background:var(--ink);color:var(--bg)}
+.cartbtn svg{width:20px;height:20px}
+#badge{background:var(--sun);color:#141a4a;min-width:22px;height:22px;border-radius:99px;font:800 .78rem/22px var(--fb);text-align:center}
+#badge.bump{animation:bump .4s}@keyframes bump{50%{transform:scale(1.4)}}
+.menu{display:none}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:.9rem 1.6rem;border-radius:8px;border:2px solid var(--btn);background:var(--btn);color:var(--bi);font:700 1rem var(--fb);text-decoration:none;cursor:pointer;transition:transform .2s,opacity .2s}
+.btn:hover{transform:translateY(-2px)}.btn:disabled{opacity:.5;cursor:not-allowed;transform:none}
+.btn.line{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.sm{padding:.6rem 1rem;font-size:.9rem}.btn.full{width:100%}
+h1,h2,h3{font-family:var(--ff);margin:0;letter-spacing:-.04em;line-height:1}
+h1{font-size:clamp(2.9rem,8.2vw,6.6rem);font-weight:800;line-height:.94}
+h2{font-size:clamp(2rem,5vw,3.6rem);font-weight:800;margin-bottom:2rem}
+.lead{font-size:1.2rem;max-width:34rem;color:var(--mute)}
+section{padding:clamp(4rem,9vw,7rem) 0}
+.hero{padding:clamp(2rem,5vw,4rem) 0 0;overflow:hidden}
+.hg{display:grid;grid-template-columns:1.15fr 1fr;gap:3rem;align-items:end}
+.hg>div:first-child{padding-bottom:clamp(2rem,5vw,4rem)}
+.hero h1{margin-bottom:1.5rem}.cta{display:flex;flex-wrap:wrap;gap:.9rem;margin-top:2rem}
+.doors{display:flex;gap:10px;align-items:flex-end}
+.doors>div{flex:1;border-radius:6px 6px 0 0;overflow:hidden;animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.doors>div:nth-child(1){margin-bottom:1rem}.doors>div:nth-child(2){margin-bottom:3.5rem;animation-delay:.12s}.doors>div:nth-child(3){margin-bottom:0;animation-delay:.24s}
+@keyframes rise{from{opacity:0;translate:0 70px}}
+svg.art{display:block;width:100%;height:100%}
+.weave{height:22px;background:repeating-linear-gradient(90deg,#1c2573 0 36px,#f4b73a 36px 60px,#b3242a 60px 80px,#1d4d3a 80px 116px,#f4b73a 116px 140px)}
+.tabs{display:flex;flex-wrap:wrap;gap:.3rem 1.6rem;margin-bottom:1.2rem}
+.tabs button{background:none;border:0;border-bottom:3px solid transparent;color:var(--mute);font:700 1rem var(--fb);padding:.4rem 0;cursor:pointer}
+.tabs button:hover{color:var(--ink)}.tabs button[aria-pressed="true"]{color:var(--ink);border-color:var(--sun)}
+.tb{display:flex;flex-wrap:wrap;gap:1rem 2rem;justify-content:space-between;align-items:end;margin-bottom:1.8rem}
+.ctl{display:flex;gap:.7rem;flex-wrap:wrap}
+input,select{font:inherit;color:var(--ink);background:var(--surf);border:1.5px solid var(--line);border-radius:8px;padding:.65rem .9rem}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:2.2rem 1.4rem}
+.card{display:flex;flex-direction:column;gap:.8rem}
+.fig{position:relative;display:block;width:100%;aspect-ratio:300/360;border:0;padding:0;border-radius:6px;overflow:hidden;cursor:pointer;background:none}
+.fig svg{transition:transform .6s cubic-bezier(.2,.8,.2,1)}.fig:hover svg{transform:scale(1.06)}
+.tag{position:absolute;top:.7rem;left:.7rem;background:var(--bg);color:var(--ink);font:700 .8rem var(--fb);padding:.2rem .6rem;border-radius:4px}
+.row{display:flex;justify-content:space-between;gap:.6rem;align-items:baseline}
+.card h3{font-size:1.3rem;letter-spacing:-.03em}.cat{color:var(--mute);font-size:.9rem;margin:0}
+.price{font-weight:700;white-space:nowrap}.price s{color:var(--mute);font-weight:400;margin-left:.4rem;font-size:.88rem}
+.card .btn{width:100%}
+.none{grid-column:1/-1;padding:3rem 1rem;border:2px dashed var(--line);border-radius:8px;text-align:center;color:var(--mute)}
+.link{background:none;border:0;color:var(--ink);font:700 .9rem var(--fb);text-decoration:underline;text-underline-offset:4px;cursor:pointer;padding:0}
+.craft{background:#1c2573;color:#f1f3ee}.craft .lead{color:#c9cef3}.craft h2{max-width:14ch}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);gap:2rem;margin-top:3rem}
+.cols div{border-left:3px solid #f4b73a;padding-left:1.2rem}
+.cols h3{font-size:1.4rem;margin-bottom:.6rem}.cols p{margin:0;color:#c9cef3}
+.dl{display:grid;grid-template-columns:1fr 1.2fr;gap:3rem}
+dl.facts{margin:0}dl.facts div{display:flex;justify-content:space-between;gap:1.5rem;padding:1rem 0;border-top:1px solid var(--line)}
+dl.facts dt{font-weight:700}dl.facts dd{margin:0;color:var(--mute);text-align:right}
+.news{background:var(--surf);border-block:1px solid var(--line)}
+.ng{display:grid;grid-template-columns:1.1fr 1fr;gap:3rem;align-items:center}
+.news h2{margin-bottom:.8rem}
+label{display:grid;gap:.35rem;font-weight:700;font-size:.9rem}
+.err{color:var(--red);font-size:.82rem;font-weight:600;min-height:1.1em}
+[aria-invalid="true"]{border-color:var(--red)}
+.nf{display:grid;gap:.8rem}
+.status{display:none;padding:.8rem 1rem;border-radius:8px;border:1.5px solid var(--ok);font-weight:600}.status.show{display:block}.status.bad{border-color:var(--red)}
+footer{padding:2.5rem 0;color:var(--mute);font-size:.92rem}
+.foot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:1rem;align-items:center}.foot p{margin:0}.foot .logo{color:var(--ink)}
+dialog{border:0;border-radius:12px;background:var(--surf);color:var(--ink);padding:0;overflow:auto}
+dialog::backdrop{background:rgba(8,10,34,.65)}
+dialog[open]{animation:fade .3s}@keyframes fade{from{opacity:0}}
+#qv{width:min(780px,calc(100% - 1.5rem));max-height:calc(100% - 2rem)}
+#qv[open]{display:grid;grid-template-columns:1fr 1fr}
+.qf{background:var(--bg)}.qf svg{min-height:100%}
+.qb{padding:2rem 1.6rem;display:grid;gap:.7rem;align-content:center}.qb h3{font-size:2rem}.qb p{margin:0}
+.qb .x{position:absolute;top:.7rem;right:.7rem;width:44px;padding:0;justify-content:center;background:var(--surf)}
+.lbl{font-weight:700;font-size:.9rem}
+.sws{display:flex;gap:.7rem}
+.sw{width:38px;height:38px;border-radius:50%;border:3px solid var(--surf);background:var(--c);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;transition:box-shadow .2s}
+.sw[aria-pressed="true"]{box-shadow:0 0 0 3px var(--ink)}
+.qrow{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-top:.5rem}.qrow .btn{flex:1}
+.qty{display:inline-flex;align-items:center;border:1.5px solid var(--line);border-radius:8px}
+.qty button{width:38px;height:38px;border:0;background:none;color:var(--ink);font-size:1.2rem;cursor:pointer}
+.qty span{min-width:1.6rem;text-align:center;font-weight:700}
+dialog.drawer{margin:0 0 0 auto;height:100%;max-height:100%;width:min(450px,100%);border-radius:12px 0 0 12px}
+dialog.drawer[open]{animation:slide .35s cubic-bezier(.2,.8,.2,1)}@keyframes slide{from{translate:100% 0}}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:1rem 1.4rem;border-bottom:1px solid var(--line);position:sticky;top:0;background:var(--surf);z-index:2}
+.dh h2{font-size:1.6rem;margin:0}.dh .x{width:44px;padding:0;justify-content:center}
+#v1,#v2,#v3{padding:1.2rem 1.4rem calc(1.4rem + env(safe-area-inset-bottom,0px))}
+.ship{margin:0 0 .5rem;font-weight:700;font-size:.92rem}
+.meter{height:6px;border-radius:99px;background:var(--line);overflow:hidden}.meter i{display:block;height:100%;width:0;background:var(--sun);transition:width .5s}
+.items{list-style:none;margin:1.2rem 0;padding:0;display:grid;gap:1.1rem}
+.items li{display:grid;grid-template-columns:64px 1fr auto;gap:.9rem;align-items:center}
+.ci{width:64px;height:77px;border-radius:5px;overflow:hidden}
+.cm{display:grid;gap:.2rem}.cm small{color:var(--mute)}.cm .qty button{width:30px;height:30px}.cm .qty{justify-self:start}
+.cr{display:grid;gap:.3rem;justify-items:end;font-weight:700}
+.empty{text-align:center;color:var(--mute);padding:2rem 0}
+.promo{display:flex;gap:.5rem}.promo input{flex:1;min-width:0}
+.pmsg{min-height:1.4em;font-size:.85rem;font-weight:700;margin:.4rem 0}.pmsg.ok{color:var(--ok)}.pmsg.no{color:var(--red)}
+.tot{margin:.4rem 0 1.2rem}.tot div{display:flex;justify-content:space-between;padding:.3rem 0}.tot dt{color:var(--mute)}.tot dd{margin:0;font-weight:700}
+.tot .grand{border-top:1px solid var(--line);margin-top:.4rem;padding-top:.8rem;font:800 1.3rem var(--ff)}.tot .grand dt{color:var(--ink)}
+#co{display:grid;gap:1rem}
+fieldset{border:1.5px solid var(--line);border-radius:8px;padding:.8rem 1rem;display:grid;gap:.4rem}legend{font-weight:700;font-size:.9rem;padding:0 .4rem}
+.rad{display:flex;align-items:center;gap:.6rem;font-weight:400;font-size:1rem}.rad input{accent-color:var(--btn);width:18px;height:18px;padding:0}
+.two{display:grid;grid-template-columns:1fr 1.6fr;gap:.7rem}
+.done{text-align:center;display:grid;gap:1rem;justify-items:center;padding-top:3rem!important}
+.ok{width:80px;height:80px;border-radius:50%;background:var(--sun);color:#141a4a;display:grid;place-items:center;font-size:2.4rem;font-weight:800;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}@keyframes pop{from{scale:0}}
+.toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom,0px));translate:-50% 30px;opacity:0;pointer-events:none;background:var(--ink);color:var(--bg);padding:.75rem 1.3rem;border-radius:8px;font-weight:700;z-index:80;transition:.3s}
+.toast.show{opacity:1;translate:-50% 0}
+@media (min-width:1000px){.card:nth-child(4n+2),.card:nth-child(4n+4){margin-top:2.4rem}}
+@media (max-width:999px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:860px){
+.menu{display:inline-flex}
+nav{position:absolute;left:0;right:0;top:68px;background:var(--bg);border-bottom:1px solid var(--line);display:none}nav.open{display:block}
+nav ul{flex-direction:column;gap:0;padding:.5rem 1.25rem 1rem}nav a{display:block;padding:.8rem 0;font-size:1.15rem}
+.hg,.ng,.dl,.cols{grid-template-columns:1fr}
+.doors{max-width:420px}
+#qv[open]{grid-template-columns:1fr}.qf{height:240px}.qf svg{min-height:0}
+dialog.drawer{border-radius:0}}
+@media (max-width:480px){.grid{gap:1.8rem .8rem}.card h3{font-size:1.1rem}.row{flex-direction:column;gap:0}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+/* ===== Habillage ivoirien : motifs africains et couleurs du drapeau ===== */
+:root{--flag:linear-gradient(90deg,#f77f00 33.33%,#fff 33.33% 66.66%,#009e60 66.66%);--kente:repeating-linear-gradient(90deg,#f77f00 0 18px,#fff8ec 18px 22px,#009e60 22px 40px,#1c2573 40px 44px,#f4b73a 44px 62px,#fff8ec 62px 66px);--motifdk:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23ff7a4d' stroke-width='2' opacity='.26'%3E%3Cpath d='M40 6 74 40 40 74 6 40Z'/%3E%3Cpath d='M40 22 58 40 40 58 22 40Z'/%3E%3C/g%3E%3Cg fill='%23f4b73a' opacity='.32'%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='80' cy='0' r='5'/%3E%3Ccircle cx='0' cy='80' r='5'/%3E%3Ccircle cx='80' cy='80' r='5'/%3E%3C/g%3E%3Cg stroke='%2337c98a' stroke-width='2' opacity='.26'%3E%3Cpath d='M40 0v6M40 74v6M0 40h6M74 40h6'/%3E%3C/g%3E%3C/svg%3E");--motif:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%23c8431d' stroke-width='2' opacity='.26'%3E%3Cpath d='M40 6 74 40 40 74 6 40Z'/%3E%3Cpath d='M40 22 58 40 40 58 22 40Z'/%3E%3C/g%3E%3Cg fill='%23f4b73a' opacity='.45'%3E%3Ccircle cx='40' cy='40' r='4'/%3E%3Ccircle cx='0' cy='0' r='5'/%3E%3Ccircle cx='80' cy='0' r='5'/%3E%3Ccircle cx='0' cy='80' r='5'/%3E%3Ccircle cx='80' cy='80' r='5'/%3E%3C/g%3E%3Cg stroke='%23009e60' stroke-width='2' opacity='.3'%3E%3Cpath d='M40 0v6M40 74v6M0 40h6M74 40h6'/%3E%3C/g%3E%3C/svg%3E")}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--motif:var(--motifdk)}}
+:root[data-theme="dark"]{--motif:var(--motifdk)}
+body{background-image:var(--motif);background-size:80px 80px}
+header::before{content:"";position:absolute;inset:0 0 auto;height:5px;background:var(--flag)}
+.hero{background-image:linear-gradient(180deg,color-mix(in srgb,#f77f00 26%,transparent),transparent 70%),var(--motif);background-size:auto,80px 80px;border-bottom:12px solid;border-image:var(--kente) 0 0 12 0}
+.craft{position:relative;background-image:var(--motifdk);background-size:80px 80px}
+.craft::before,.craft::after{content:"";position:absolute;left:0;right:0;height:12px;background:var(--kente)}
+.craft::before{top:0}.craft::after{bottom:0}
+footer{position:relative;background:#1c2573;color:#dfe3ff;padding:3.2rem 0 2.2rem}
+footer::before{content:"";position:absolute;left:0;right:0;top:0;height:12px;background:var(--kente)}
+footer .foot .logo{color:#fff}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header>
+<div class="wrap bar">
+<a class="logo" href="#top" aria-label="Kôba, accueil">Kôba</a>
+<nav id="nav" aria-label="Navigation principale"><ul>
+<li><a href="#boutique">Boutique</a></li><li><a href="#savoir-faire">Savoir-faire</a></li><li><a href="#livraison">Livraison</a></li>
+</ul></nav>
+<div class="tools">
+<button class="cartbtn" id="cartBtn" type="button" aria-label="Ouvrir le panier"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>Panier <b id="badge" hidden>0</b></button>
+<button class="menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">Menu</button>
+</div>
+</div>
+</header>
+<main id="main">
+<section class="hero" id="top">
+<div class="wrap hg">
+<div>
+<h1>Fait main à Abidjan, porté partout.</h1>
+<p class="lead">Sacs, bijoux et objets de maison cousus, tressés et moulés par des artisans ivoiriens. Livrés partout en Côte d’Ivoire.</p>
+<div class="cta"><a class="btn" href="#boutique">Voir la boutique</a><a class="btn line" href="#savoir-faire">Découvrir nos artisans</a></div>
+</div>
+<div class="doors" id="doors" aria-hidden="true"></div>
+</div>
+</section>
+<div class="weave" aria-hidden="true"></div>
+
+<section id="boutique">
+<div class="wrap">
+<h2>Les pièces du moment</h2>
+<div class="tb">
+<div class="tabs" id="chips" role="group" aria-label="Catégories"></div>
+<div class="ctl">
+<label><span class="sr">Rechercher un produit</span><input id="q" type="search" placeholder="Rechercher…"></label>
+<label><span class="sr">Trier les produits</span><select id="sort"><option value="0">Notre sélection</option><option value="1">Prix croissant</option><option value="2">Prix décroissant</option></select></label>
+</div>
+</div>
+<p class="cat" id="count" role="status" style="margin:0 0 1.4rem"></p>
+<div class="grid" id="grid"></div>
+</div>
+</section>
+
+<section class="craft" id="savoir-faire">
+<div class="wrap">
+<h2>Chaque pièce a un atelier et un prénom.</h2>
+<p class="lead">Kôba est née à Abidjan pour faire vivre les gestes des artisans d’ici. Nous les payons au juste prix et travaillons des matières locales, sans intermédiaire.</p>
+<div class="cols">
+<div><h3>Le raphia de Korhogo</h3><p>Tressé à la main par des familles d’artisans, il donne des paniers solides qui se patinent avec le temps.</p></div>
+<div><h3>Le bogolan teint à la boue</h3><p>Chaque motif est peint à la main sur du coton tissé. Deux coussins ne se ressemblent jamais.</p></div>
+<div><h3>Le grès émaillé</h3><p>Façonné, émaillé et cuit en petites séries à Abidjan. Les tasses passent au lave-vaisselle.</p></div>
+</div>
+</div>
+</section>
+
+<section id="livraison">
+<div class="wrap dl">
+<h2>Livré chez vous, payé comme vous voulez.</h2>
+<dl class="facts">
+<div><dt>Abidjan</dt><dd>24 à 48 h</dd></div>
+<div><dt>Reste du pays</dt><dd>3 à 5 jours</dd></div>
+<div><dt>Livraison offerte</dt><dd>dès 50 000 FCFA</dd></div>
+<div><dt>Paiement</dt><dd>Orange Money, MTN MoMo, Wave ou à la livraison</dd></div>
+<div><dt>Retours</dt><dd>sous 7 jours</dd></div>
+</dl>
+</div>
+</section>
+
+<section class="news" id="newsletter">
+<div class="wrap ng">
+<div><h2>Les nouvelles pièces, avant tout le monde.</h2><p class="lead" style="margin:0">Un e-mail par mois, avec les nouveautés et des codes de réduction.</p></div>
+<form class="nf" id="nl" novalidate>
+<label>Votre adresse e-mail<input id="nlMail" type="email" autocomplete="email" placeholder="prenom@exemple.com"><span class="err" id="nlErr"></span></label>
+<button class="btn" id="nlBtn" type="submit">Je m’abonne</button>
+<div class="status" id="nlSt" role="status"></div>
+</form>
+</div>
+</section>
+</main>
+<footer><div class="wrap foot"><a class="logo" href="#top" aria-label="Kôba, retour en haut">Kôba</a><p>Fait main à Abidjan, Côte d’Ivoire. © 2026</p></div></footer>
+
+<dialog id="qv" aria-label="Aperçu du produit">
+<div class="qf" id="qfig"></div>
+<div class="qb">
+<button class="x" type="button" data-close aria-label="Fermer l’aperçu">✕</button>
+<p class="cat" id="qc"></p><h3 id="qn"></h3><p class="price" id="qpr"></p><p id="qd"></p>
+<p class="lbl">Couleur : <span id="qcn"></span></p><div class="sws" id="qsw"></div>
+<div class="qrow"><div class="qty"><button type="button" id="qminus" aria-label="Diminuer la quantité">−</button><span id="qqty">1</span><button type="button" id="qplus" aria-label="Augmenter la quantité">+</button></div><button class="btn" id="qadd" type="button">Ajouter au panier</button></div>
+</div>
+</dialog>
+
+<dialog class="drawer" id="cart" aria-labelledby="ct">
+<div class="dh"><h2 id="ct">Mon panier</h2><button class="x" type="button" data-close aria-label="Fermer le panier">✕</button></div>
+<div id="v1">
+<p class="ship" id="ship"></p><div class="meter"><i id="fill"></i></div>
+<ul class="items" id="items"></ul>
+<p class="empty" id="empty">Votre panier est vide. Parcourez la boutique pour trouver votre première pièce.</p>
+<div id="sum">
+<form class="promo" id="promo"><input id="code" placeholder="Code promo (essayez KOBA10)" aria-label="Code promo"><button class="btn sm" type="submit">Appliquer</button></form>
+<p class="pmsg" id="pmsg" role="status"></p>
+<dl class="tot"><div><dt>Sous-total</dt><dd id="t-sub"></dd></div><div id="t-dr"><dt>Remise</dt><dd id="t-dis"></dd></div><div><dt>Livraison</dt><dd id="t-ship"></dd></div><div class="grand"><dt>Total</dt><dd id="t-tot"></dd></div></dl>
+</div>
+<button class="btn full" id="checkout" type="button">Passer la commande</button>
+</div>
+<div id="v2" hidden>
+<form id="co" novalidate>
+<label>Nom complet<input name="nom" autocomplete="name"><span class="err"></span></label>
+<label>Téléphone<input name="tel" type="tel" autocomplete="tel" placeholder="07 00 00 00 00"><span class="err"></span></label>
+<label>Ville et quartier<input name="ville" autocomplete="address-level2" placeholder="Abidjan, Cocody"><span class="err"></span></label>
+<fieldset><legend>Paiement</legend>
+<label class="rad"><input type="radio" name="pay" value="Orange Money" checked>Orange Money</label>
+<label class="rad"><input type="radio" name="pay" value="MTN MoMo">MTN MoMo</label>
+<label class="rad"><input type="radio" name="pay" value="Wave">Wave</label>
+<label class="rad"><input type="radio" name="pay" value="paiement à la livraison">Paiement à la livraison</label>
+</fieldset>
+<div class="status" id="coSt" role="status"></div>
+<div class="two"><button class="btn line" id="back" type="button">Retour</button><button class="btn" id="pay" type="submit">Confirmer la commande</button></div>
+</form>
+</div>
+<div id="v3" class="done" hidden><div class="ok" aria-hidden="true">✓</div><h3>Merci pour votre commande !</h3><p id="odesc"></p><button class="btn" type="button" data-close>Continuer mes achats</button></div>
+</dialog>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const FREE=50000,SHIP=2000,PROMO={KOBA10:.1};
+const PALS=[["Indigo","#1c2573","#f4b73a","#2d3aa0"],["Ocre","#f4b73a","#fbe7b5","#b3242a"],["Forêt","#1d4d3a","#f4b73a","#2f7a5a"]];
+const P=[
+{id:1,n:"Sac cabas wax",c:"Mode",pr:18000,old:22500,pat:"diamonds",v:1,d:"Grand cabas cousu main en tissu wax, doublé et fermé par un zip. Pour le marché comme pour la ville."},
+{id:2,n:"Bracelet de perles",c:"Bijoux",pr:7500,pat:"dots",v:0,nw:1,d:"Perles de verre recyclé enfilées une à une. Élastique solide, taille unique."},
+{id:3,n:"Coussin bogolan",c:"Maison",pr:12000,pat:"stripes",v:2,d:"Housse en bogolan teint à la boue, garnissage fourni. Chaque motif est unique."},
+{id:4,n:"Chapeau de paille",c:"Mode",pr:9500,pat:"waves",v:1,d:"Paille tressée légère, large bord pour le soleil. Ruban en pagne détachable."},
+{id:5,n:"Bougie au karité",c:"Maison",pr:6000,pat:"dots",v:2,nw:1,d:"Cire végétale parfumée à la vanille et au karité, 40 h de combustion."},
+{id:6,n:"Set de tasses",c:"Maison",pr:14500,pat:"waves",v:0,d:"Quatre tasses en grès émaillé à la main, qui passent au lave-vaisselle."},
+{id:7,n:"Boucles d’oreilles",c:"Bijoux",pr:5500,old:7000,pat:"diamonds",v:1,d:"Laiton doré et perles, légères malgré leur taille. Fermoir hypoallergénique."},
+{id:8,n:"Panier tressé",c:"Maison",pr:11000,pat:"stripes",v:0,d:"Raphia tressé par des artisans de Korhogo. Solide, parfait pour le linge ou les courses."}];
+const PAT={
+dots:b=>`<circle cx="12" cy="12" r="4" fill="${b}"/>`,
+diamonds:b=>`<path d="M12 2 22 12 12 22 2 12Z" fill="${b}"/>`,
+waves:b=>`<path d="M0 12Q6 2 12 12T24 12" fill="none" stroke="${b}" stroke-width="3"/>`,
+stripes:b=>`<path d="M0 24 24 0" stroke="${b}" stroke-width="5"/>`};
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const F=n=>n.toLocaleString("fr-FR")+" FCFA";
+const store={get(k){try{return JSON.parse(localStorage.getItem(k))}catch(e){return null}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let uid=0;
+function art(p,v=p.v){const[,a,b,c]=PALS[v],i=++uid,d="M45 360V160a105 105 0 0 1 210 0v200Z";
+return `<svg class="art" viewBox="0 0 300 360" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><pattern id="p${i}" width="24" height="24" patternUnits="userSpaceOnUse">${PAT[p.pat](b)}</pattern></defs><rect width="300" height="360" fill="${a}"/><path d="${d}" fill="${c}"/><path d="${d}" fill="url(#p${i})"/><path d="M75 360V165a75 75 0 0 1 150 0v195Z" fill="${a}"/><circle cx="150" cy="205" r="34" fill="${b}"/></svg>`}
+const priceHTML=p=>`${F(p.pr)}${p.old?`<s>${F(p.old)}</s>`:""}`;
+const tagOf=p=>p.old?"−"+Math.round(100-p.pr/p.old*100)+" %":p.nw?"Nouveau":"";
+let tt;function toast(t){const e=$("#toast");e.textContent=t;e.classList.add("show");clearTimeout(tt);tt=setTimeout(()=>e.classList.remove("show"),2400)}
+
+const nav=$("#nav"),mb=$("#menuBtn");
+const setMenu=o=>{nav.classList.toggle("open",o);mb.setAttribute("aria-expanded",o);mb.textContent=o?"Fermer":"Menu"};
+mb.onclick=()=>setMenu(!nav.classList.contains("open"));
+nav.addEventListener("click",e=>{if(e.target.closest("a"))setMenu(false)});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")setMenu(false)});
+
+$("#doors").innerHTML=[[P[0],1],[P[2],2],[P[5],0]].map(([p,v])=>`<div>${art(p,v)}</div>`).join("");
+
+const CATS=["Tout",...new Set(P.map(p=>p.c))];
+let cat="Tout",term="",sort="0";
+function list(){let r=P.filter(p=>(cat==="Tout"||p.c===cat)&&p.n.toLowerCase().includes(term));
+if(sort==="1")r=[...r].sort((a,b)=>a.pr-b.pr);if(sort==="2")r=[...r].sort((a,b)=>b.pr-a.pr);return r}
+const chips=()=>$("#chips").innerHTML=CATS.map(c=>`<button type="button" data-cat="${c}" aria-pressed="${c===cat}">${c}</button>`).join("");
+function grid(){const r=list();$("#count").textContent=r.length+(r.length>1?" produits":" produit");
+$("#grid").innerHTML=r.length?r.map(p=>`<article class="card"><button class="fig" type="button" data-view="${p.id}" aria-label="Aperçu : ${p.n}">${tagOf(p)?`<span class="tag">${tagOf(p)}</span>`:""}${art(p)}</button><div><div class="row"><h3>${p.n}</h3><span class="price">${priceHTML(p)}</span></div><p class="cat">${p.c}</p></div><button class="btn line sm" type="button" data-add="${p.id}">Ajouter au panier</button></article>`).join(""):`<div class="none">Aucun produit ne correspond à votre recherche. <button class="link" type="button" data-reset>Afficher toute la boutique</button></div>`}
+$("#chips").addEventListener("click",e=>{const b=e.target.closest("button");if(b){cat=b.dataset.cat;chips();grid()}});
+$("#q").addEventListener("input",e=>{term=e.target.value.trim().toLowerCase();grid()});
+$("#sort").addEventListener("change",e=>{sort=e.target.value;grid()});
+$("#grid").addEventListener("click",e=>{const a=e.target.closest("[data-add]"),v=e.target.closest("[data-view]");
+if(a){const p=P.find(x=>x.id===+a.dataset.add);add(p.id,p.v,1)}else if(v)openQV(+v.dataset.view);
+if(e.target.closest("[data-reset]")){cat="Tout";term="";$("#q").value="";chips();grid()}});
+
+let qp,qv=0,qq=1;
+function paintQV(){$("#qfig").innerHTML=art(qp,qv);$("#qn").textContent=qp.n;$("#qc").textContent=qp.c;$("#qpr").innerHTML=priceHTML(qp);$("#qd").textContent=qp.d;$("#qqty").textContent=qq;$("#qcn").textContent=PALS[qv][0];
+$("#qsw").innerHTML=PALS.map((x,i)=>`<button type="button" class="sw" data-v="${i}" aria-pressed="${i===qv}" aria-label="${x[0]}" style="--c:${x[1]}"></button>`).join("")}
+function openQV(id){qp=P.find(p=>p.id===id);qv=qp.v;qq=1;paintQV();$("#qv").showModal()}
+$("#qsw").addEventListener("click",e=>{const b=e.target.closest(".sw");if(b){qv=+b.dataset.v;paintQV();$(`#qsw [data-v="${qv}"]`).focus()}});
+$("#qminus").onclick=()=>{qq=Math.max(1,qq-1);$("#qqty").textContent=qq};
+$("#qplus").onclick=()=>{qq=Math.min(9,qq+1);$("#qqty").textContent=qq};
+$("#qadd").onclick=()=>{add(qp.id,qv,qq);$("#qv").close()};
+
+let cart=store.get("koba-cart")||[],promo=0;
+const save=()=>store.set("koba-cart",cart),prod=id=>P.find(p=>p.id===id);
+function add(id,v,q){const k=cart.find(x=>x.id===id&&x.v===v);k?k.q=Math.min(9,k.q+q):cart.push({id,v,q});
+save();paintCart();toast(prod(id).n+" ajouté au panier");const b=$("#badge");b.classList.remove("bump");void b.offsetWidth;b.classList.add("bump")}
+function paintCart(){const n=cart.reduce((s,x)=>s+x.q,0);$("#badge").textContent=n;$("#badge").hidden=!n;
+$("#items").innerHTML=cart.map(x=>{const p=prod(x.id),k=x.id+"-"+x.v;return `<li><div class="ci">${art(p,x.v)}</div><div class="cm"><b>${p.n}</b><small>${PALS[x.v][0]}, ${F(p.pr)}</small><div class="qty"><button type="button" data-q="-1" data-k="${k}" aria-label="Retirer un ${p.n}">−</button><span>${x.q}</span><button type="button" data-q="1" data-k="${k}" aria-label="Ajouter un ${p.n}">+</button></div></div><div class="cr"><span>${F(p.pr*x.q)}</span><button type="button" class="link" data-rm="${k}">Retirer</button></div></li>`}).join("");
+const sub=cart.reduce((s,x)=>s+prod(x.id).pr*x.q,0),dis=Math.round(sub*promo),base=sub-dis,ship=!sub?0:base>=FREE?0:SHIP;
+$("#empty").hidden=!!cart.length;$("#sum").hidden=!cart.length;$("#checkout").disabled=!cart.length;
+$("#t-sub").textContent=F(sub);$("#t-dis").textContent="−"+F(dis);$("#t-dr").hidden=!dis;
+$("#t-ship").textContent=ship?F(ship):"Offerte";$("#t-tot").textContent=F(base+ship);
+$("#ship").textContent=!sub?"Livraison offerte dès "+F(FREE):base>=FREE?"Livraison offerte !":"Plus que "+F(FREE-base)+" pour la livraison offerte";
+$("#fill").style.width=Math.min(100,base/FREE*100)+"%"}
+$("#items").addEventListener("click",e=>{const q=e.target.closest("[data-q]"),r=e.target.closest("[data-rm]"),key=(q||r)&&(q?q.dataset.k:r.dataset.rm);
+if(!key)return;const[id,v]=key.split("-").map(Number),it=cart.find(x=>x.id===id&&x.v===v);
+if(q)it.q=Math.min(9,it.q+ +q.dataset.q);if(r||it.q<=0)cart=cart.filter(x=>x!==it);save();paintCart()});
+$("#promo").addEventListener("submit",e=>{e.preventDefault();const c=$("#code").value.trim().toUpperCase(),m=$("#pmsg");
+if(PROMO[c]){promo=PROMO[c];m.textContent="Code appliqué : −"+promo*100+" %";m.className="pmsg ok"}else{promo=0;m.textContent="Ce code n’est pas valide. Vérifiez l’orthographe.";m.className="pmsg no"}paintCart()});
+
+const dlg=$("#cart");
+function view(n){["#v1","#v2","#v3"].forEach((s,i)=>$(s).hidden=i!==n-1);$("#ct").textContent=["Mon panier","Ma commande","Commande envoyée"][n-1]}
+$("#cartBtn").onclick=()=>{view(1);dlg.showModal()};
+$("#checkout").onclick=()=>view(2);$("#back").onclick=()=>view(1);
+$$("[data-close]").forEach(b=>b.addEventListener("click",()=>b.closest("dialog").close()));
+$$("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
+
+const co=$("#co"),cs=$("#coSt");
+const RULES={nom:v=>v.trim().length>1||"Indiquez votre nom complet.",tel:v=>/^[+0-9 ]{8,16}$/.test(v.trim())||"Entrez un numéro de téléphone valide.",ville:v=>v.trim().length>1||"Indiquez votre ville et votre quartier."};
+co.addEventListener("submit",e=>{e.preventDefault();cs.className="status";let ok=true;
+for(const k in RULES){const el=co.elements[k],r=RULES[k](el.value),er=el.parentElement.querySelector(".err");er.textContent=r===true?"":r;el.setAttribute("aria-invalid",r!==true);if(r!==true&&ok){el.focus();ok=false}}
+if(!ok)return;const b=$("#pay");b.disabled=true;b.textContent="Envoi en cours…";
+setTimeout(()=>{b.disabled=false;b.textContent="Confirmer la commande";
+if(!navigator.onLine){cs.textContent="Connexion perdue. Vérifiez votre réseau, puis réessayez.";cs.className="status show bad";return}
+const num="KB-"+Math.floor(10000+Math.random()*90000),d=new FormData(co);
+$("#odesc").textContent=`Commande ${num} reçue. Nous vous appelons au ${d.get("tel")} pour confirmer la livraison à ${d.get("ville")} (${d.get("pay")}).`;
+cart=[];promo=0;$("#code").value="";$("#pmsg").textContent="";save();paintCart();co.reset();view(3)},1100)});
+
+$("#nl").addEventListener("submit",e=>{e.preventDefault();const i=$("#nlMail"),st=$("#nlSt"),er=$("#nlErr");st.className="status";
+if(!/^\S+@\S+\.\S+$/.test(i.value)){er.textContent="Entrez une adresse e-mail valide.";i.setAttribute("aria-invalid","true");i.focus();return}
+er.textContent="";i.setAttribute("aria-invalid","false");const b=$("#nlBtn");b.disabled=true;b.textContent="Inscription…";
+setTimeout(()=>{b.disabled=false;b.textContent="Je m’abonne";
+if(!navigator.onLine){st.textContent="Connexion perdue. Réessayez dans un instant.";st.className="status show bad";return}
+st.textContent="Bienvenue chez Kôba ! Vérifiez votre boîte mail.";st.className="status show";i.value=""},800)});
+
+chips();grid();paintCart();
+</script>
+</body>
+</html>

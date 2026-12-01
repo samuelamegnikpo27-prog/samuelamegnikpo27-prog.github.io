@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ivoire Food — Restaurant de cuisine ivoirienne à Abidjan</title>
+<meta name="description" content="Ivoire Food, table de cuisine ivoirienne contemporaine à Cocody, Abidjan. Carte, menu dégustation et réservation en ligne.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ===== Variables : mode jour (ivoire) et mode soir ===== */
+:root{--bg:#faf8f4;--surface:#fff;--alt:#f1ede4;--ink:#1a1a17;--mute:#68645b;--line:#e3ddd0;--gold:#8f6a21;--accent:#12432e;--btn:#12432e;--btn-ink:#fff;--hot:#b5441a;--ok:#237a4a;--dk:#0f2f23;
+--display:"DM Serif Display",Georgia,serif;--sans:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;--r:6px;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1310;--surface:#151c17;--alt:#121813;--ink:#f1eee6;--mute:#a49f93;--line:#27302a;--gold:#cfa65a;--accent:#cfa65a;--btn:#cfa65a;--btn-ink:#0e1310;--ok:#5fd18a;--hot:#ff8a5c;--dk:#0a0f0c}}
+:root[data-theme="dark"]{--bg:#0e1310;--surface:#151c17;--alt:#121813;--ink:#f1eee6;--mute:#a49f93;--line:#27302a;--gold:#cfa65a;--accent:#cfa65a;--btn:#cfa65a;--btn-ink:#0e1310;--ok:#5fd18a;--hot:#ff8a5c;--dk:#0a0f0c}
+
+/* ===== Base ===== */
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 80px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 1rem/1.65 var(--sans);-webkit-font-smoothing:antialiased;transition:background .3s,color .3s}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px;border-radius:3px}
+[hidden]{display:none!important}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:var(--bg);padding:.6rem 1rem;z-index:50}.skip:focus{left:8px}
+.wrap{width:min(1160px,100% - 3rem);margin-inline:auto}
+h1,h2,h3{font-family:var(--display);font-weight:400;line-height:1.05;margin:0}
+h1{font-size:clamp(3.6rem,10vw,8rem);letter-spacing:-.02em}
+h2{font-size:clamp(2.1rem,4.6vw,3.4rem);letter-spacing:-.01em}
+em{font-style:italic;color:var(--gold)}
+.eyebrow,.kicker,.lbl{font-size:.74rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.eyebrow{margin:0 0 1.4rem}
+.lead{font-size:1.15rem;color:var(--mute);max-width:32rem;margin:1.4rem 0 0}
+section{padding:clamp(4.5rem,9vw,7.5rem) 0}.alt{background:var(--alt)}
+
+/* ===== En-têtes de section : numéro + titre ===== */
+.sh{display:grid;grid-template-columns:200px 1fr;gap:2rem;margin-bottom:3.5rem;align-items:start}
+.sh.one{display:block;margin-bottom:1.6rem}
+.kicker{margin:.7rem 0 0;display:flex;align-items:center;gap:.8rem}
+.kicker b{font:400 1.1rem var(--display);letter-spacing:0;color:var(--ink)}
+.kicker::after{content:"";width:34px;height:1px;background:var(--gold)}
+.sub{color:var(--mute);margin:1rem 0 0;max-width:34rem}
+
+/* ===== En-tête ===== */
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+.bar{display:flex;align-items:center;justify-content:space-between;height:72px;gap:1rem}
+.logo{font:400 1.35rem var(--display);text-decoration:none;letter-spacing:.16em;text-transform:uppercase;display:inline-flex;gap:.55rem;align-items:baseline}
+.logo span{color:var(--gold)}
+nav ul{display:flex;align-items:center;gap:2.2rem;list-style:none;margin:0;padding:0}
+nav a:not(.btn){text-decoration:none;font-size:.88rem;font-weight:500;color:var(--mute);transition:color .2s}
+nav a:not(.btn):hover{color:var(--ink)}
+.tools{display:flex;gap:.5rem}
+.round{width:42px;height:42px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:1.05rem;cursor:pointer;display:grid;place-items:center;transition:.2s}
+.round:hover{border-color:var(--gold);color:var(--gold)}
+.menu{display:none}
+.btn{display:inline-flex;justify-content:center;align-items:center;padding:.9rem 1.7rem;border:1px solid var(--btn);background:var(--btn);color:var(--btn-ink);border-radius:var(--r);font:500 .86rem var(--sans);letter-spacing:.06em;text-decoration:none;cursor:pointer;transition:transform .2s,box-shadow .2s,opacity .2s}
+.btn:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px var(--btn)}
+.btn:disabled{opacity:.55;cursor:progress;transform:none;box-shadow:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}.btn.ghost:hover{border-color:var(--ink);box-shadow:none}
+.btn.gold{background:#d6ae62;border-color:#d6ae62;color:#10180f}
+.btn.sm{padding:.55rem 1.1rem;font-size:.8rem}.btn.full{width:100%}
+
+/* ===== Accueil ===== */
+.hero{padding:clamp(3rem,7vw,5.5rem) 0 0}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+.cta{display:flex;flex-wrap:wrap;gap:.8rem;margin-top:2.2rem}
+.frame{margin:0;background:var(--alt);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.2rem,3vw,2.2rem);position:relative}
+.plates{width:88%;margin:0 auto;aspect-ratio:1;border-radius:50%;overflow:hidden;box-shadow:0 30px 50px -28px rgba(0,0,0,.55);animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.plate{width:100%;height:100%}.plate svg,.pl svg,.tplate svg{display:block;width:100%;height:100%}
+@keyframes rise{from{opacity:0;transform:scale(.94)}}
+.frame figcaption{display:flex;justify-content:space-between;gap:1rem;margin-top:1.2rem;font-size:.85rem;color:var(--mute)}.frame figcaption b{font-weight:600;color:var(--ink)}
+.info{display:grid;grid-template-columns:1.2fr 1.2fr auto;gap:2rem;align-items:center;margin-top:clamp(3rem,6vw,4.5rem);padding:1.6rem 0;border-block:1px solid var(--line)}
+.info p{margin:.2rem 0 0;font-weight:500}
+.status{display:inline-flex;align-items:center;gap:.6rem}
+.status i{width:9px;height:9px;border-radius:50%;background:#8b8b8b}
+.status.on i{background:var(--ok);animation:pulse 2s infinite}.status.off i{background:var(--hot)}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(47,158,91,.5)}70%,100%{box-shadow:0 0 0 8px rgba(47,158,91,0)}}
+
+/* ===== Signatures ===== */
+.sig{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:2rem}
+.dish .pl{aspect-ratio:1;border-radius:var(--r);overflow:hidden;margin-bottom:1.2rem;border:1px solid var(--line)}
+.dish .pl svg{transition:transform .7s cubic-bezier(.2,.8,.2,1)}.dish:hover .pl svg{transform:scale(1.05)}
+.dish .top{display:flex;justify-content:space-between;align-items:baseline;gap:1rem}
+.dish h3{font-size:1.7rem}.dish .pr{font-weight:600;color:var(--gold);white-space:nowrap;font-size:.95rem}
+.dish p{color:var(--mute);margin:.5rem 0 1rem}
+.more{background:none;border:0;border-bottom:1px solid var(--line);color:var(--ink);font:500 .8rem var(--sans);letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:0 0 .2rem;transition:border-color .2s}.more:hover{border-color:var(--gold)}
+.ing{display:grid;grid-template-rows:0fr;transition:grid-template-rows .4s}.ing>div{overflow:hidden}.ing.open{grid-template-rows:1fr}
+.ing ul{list-style:none;margin:1rem 0 0;padding:0;display:flex;flex-wrap:wrap;gap:.4rem}
+.ing li{font-size:.8rem;padding:.25rem .8rem;border:1px solid var(--line);border-radius:99px;color:var(--mute)}
+
+/* ===== Dégustation ===== */
+.dark{background:var(--dk);color:#f1eee6}.dark .lead,.dark .price-big small{color:#b9b4a6}.dark .kicker,.dark em,.dark .kicker b{color:#d6ae62}.dark .kicker b{color:#fff}
+.tast{display:grid;grid-template-columns:1.15fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+.price-big{margin:1.8rem 0;font-size:1rem}.price-big b{font:400 3rem var(--display);color:#d6ae62;margin-right:.3rem}.price-big small{display:block;font-size:.82rem}
+.steps{margin-bottom:2rem}
+details{border-top:1px solid rgba(241,238,230,.16)}details:last-child{border-bottom:1px solid rgba(241,238,230,.16)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:baseline;gap:1.2rem;padding:1.05rem 0;font:400 1.4rem var(--display)}
+summary::-webkit-details-marker{display:none}
+summary span{font:500 .75rem var(--sans);letter-spacing:.16em;color:#d6ae62}
+summary::after{content:"+";margin-left:auto;font:300 1.5rem var(--sans);color:#d6ae62;transition:rotate .3s}
+details[open] summary::after{rotate:45deg}
+details p{margin:0 0 1.2rem;color:#b9b4a6;padding-left:2.7rem;animation:in .4s}
+.tframe{border:1px solid rgba(241,238,230,.14);border-radius:var(--r);padding:clamp(1.2rem,3vw,2rem)}
+.tplate{width:88%;margin:0 auto;aspect-ratio:1;border-radius:50%;overflow:hidden}
+
+/* ===== Carte ===== */
+.filters{display:flex;flex-wrap:wrap;gap:1.2rem 2.5rem;align-items:center;margin-bottom:1.6rem;font-size:.92rem}
+.chk,.spice{display:flex;align-items:center;gap:.7rem}
+.chk input{width:18px;height:18px;accent-color:var(--btn)}
+.spice input{accent-color:var(--hot);width:130px}.spice output{color:var(--hot);font-weight:600;min-width:4.5rem}
+.tabs{display:flex;gap:.2rem;overflow-x:auto;border-bottom:1px solid var(--line);scrollbar-width:none}
+.tabs button{padding:.9rem 1.2rem;border:0;background:none;color:var(--mute);font:500 .92rem var(--sans);cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;white-space:nowrap;transition:.2s}
+.tabs button:hover{color:var(--ink)}.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--gold)}
+.panel{padding-top:2.2rem;min-height:18rem}
+.items{list-style:none;margin:0;padding:0;display:grid;gap:1.8rem 4.5rem;grid-template-columns:repeat(2,1fr);animation:in .45s}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
+.row{display:flex;align-items:baseline;gap:.8rem}.row h3{font-size:1.3rem}
+.dots{flex:1;border-bottom:1px dotted var(--mute);opacity:.5;translate:0 -4px}
+.row b{font-weight:600;font-size:.95rem;color:var(--gold)}
+.items p{margin:.25rem 0 .35rem;color:var(--mute);font-size:.93rem}
+.tags{display:flex;gap:.7rem;align-items:center;font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600}.tags em{font-style:normal;color:var(--ok)}
+.none{text-align:center;color:var(--mute);padding:3rem 0;grid-column:1/-1}
+.note{color:var(--mute);font-size:.85rem;margin-top:2.5rem}
+
+/* ===== La maison ===== */
+.story{display:grid;grid-template-columns:1.4fr 1fr;gap:clamp(2rem,6vw,5rem);align-items:center}
+blockquote{margin:0;font:italic 400 clamp(1.7rem,3.4vw,2.5rem)/1.25 var(--display)}
+cite{display:block;margin-top:1.4rem;font:600 .74rem var(--sans);font-style:normal;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.nums{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.nums li{display:flex;align-items:baseline;gap:1rem;border-top:1px solid var(--line);padding:1.1rem 0;color:var(--mute)}.nums li:last-child{border-bottom:1px solid var(--line)}
+.nums b{font:400 3rem/1 var(--display);color:var(--ink);min-width:5.5rem}
+
+/* ===== Réservation ===== */
+.split{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(2rem,6vw,5rem);align-items:start}
+.hh{font-size:1.5rem;margin:2.4rem 0 .8rem}
+.hours{border-collapse:collapse;width:100%;max-width:26rem}
+.hours td{padding:.6rem 0;border-bottom:1px solid var(--line);font-size:.92rem}.hours td:last-child{text-align:right;color:var(--mute)}
+.hours tr[aria-current="true"] td{color:var(--ink);font-weight:600}
+.addr{color:var(--mute);margin-top:1.4rem;font-size:.95rem}
+form{display:grid;gap:1.1rem;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:clamp(1.4rem,4vw,2.2rem)}
+label{display:grid;gap:.45rem;font-size:.76rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;color:var(--mute)}
+input,select{font:400 1rem var(--sans);letter-spacing:0;text-transform:none;color:var(--ink);background:var(--bg);border:1px solid var(--line);padding:.8rem .9rem;width:100%;border-radius:var(--r)}
+input:focus,select:focus{outline:2px solid var(--gold);border-color:transparent}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.qty{display:flex;align-items:center;justify-content:space-between;border:1px solid var(--line);background:var(--bg);padding:.2rem;border-radius:var(--r)}
+.qty button{width:40px;height:40px;border:0;background:none;color:var(--ink);font-size:1.3rem;cursor:pointer;border-radius:50%}.qty button:hover{color:var(--gold)}
+.qty output{font:600 1.05rem var(--sans);text-transform:none;letter-spacing:0;color:var(--ink)}
+.err{color:var(--hot);font-size:.78rem;letter-spacing:0;text-transform:none;font-weight:500;min-height:1em}
+[aria-invalid="true"]{border-color:var(--hot)}
+.msg{display:none;padding:1rem 1.2rem;border:1px solid var(--ok);border-radius:var(--r);font-size:.95rem;letter-spacing:0;text-transform:none;color:var(--ink);font-weight:400}
+.msg.show{display:block;animation:in .4s}.msg.bad{border-color:var(--hot)}
+.msg b{font:400 1.4rem var(--display);display:block;color:var(--ok);margin-bottom:.2rem}
+
+/* ===== Pied de page ===== */
+footer{border-top:1px solid var(--line);padding:3.5rem 0 2rem;font-size:.92rem;color:var(--mute)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:2rem}
+.fgrid p{margin:.6rem 0 0;line-height:1.9}.fgrid a{text-decoration:none}.fgrid a:hover{color:var(--ink)}.fgrid .logo{color:var(--ink)}
+.legal{margin-top:2.5rem;padding-top:1.4rem;border-top:1px solid var(--line);font-size:.82rem}.legal p{margin:0}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .8s,transform .8s cubic-bezier(.2,.7,.2,1)}.rv.in{opacity:1;transform:none}
+
+/* ===== Tablette et mobile ===== */
+@media (max-width:900px){
+ .menu{display:grid}
+ nav{position:absolute;left:0;right:0;top:72px;background:var(--bg);border-bottom:1px solid var(--line);display:none}
+ nav.open{display:block}
+ nav ul{flex-direction:column;align-items:stretch;gap:0;padding:.5rem 1.5rem 1.2rem}
+ nav a:not(.btn){display:block;padding:.9rem 0;font-size:1.05rem}nav .btn{margin-top:.6rem}
+ .hero-grid,.tast,.story,.split{grid-template-columns:1fr}
+ .frame{order:-1;max-width:420px}
+ .sh{grid-template-columns:1fr;gap:.6rem;margin-bottom:2.4rem}
+ .info{grid-template-columns:1fr 1fr}.info>div:last-child{grid-column:1/-1}
+ .items{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/-1}
+}
+@media (max-width:520px){.two{grid-template-columns:1fr}.info{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Aller au contenu</a>
+<header>
+ <div class="wrap bar">
+  <a class="logo" href="#top" aria-label="Ivoire Food, accueil">Ivoire<span>Food</span></a>
+  <nav id="nav" aria-label="Navigation principale">
+   <ul>
+    <li><a href="#plats">Signatures</a></li>
+    <li><a href="#degustation">Dégustation</a></li>
+    <li><a href="#menu">La carte</a></li>
+    <li><a href="#histoire">Maison</a></li>
+    <li><a class="btn sm" href="#reserver">Réserver</a></li>
+   </ul>
+  </nav>
+  <div class="tools">
+   <button class="round" id="theme" type="button" aria-label="Basculer entre mode jour et mode soir">◐</button>
+   <button class="round menu" id="menuBtn" type="button" aria-expanded="false" aria-controls="nav" aria-label="Ouvrir le menu">☰</button>
+  </div>
+ </div>
+</header>
+
+<main id="main">
+ <section class="hero" id="top">
+  <div class="wrap hero-grid">
+   <div class="hero-txt">
+    <p class="eyebrow">Cuisine ivoirienne contemporaine</p>
+    <h1>Ivoire Food</h1>
+    <p class="lead">Une table à Cocody où les recettes d’Afrique de l’Ouest rencontrent la précision d’une cuisine de chef.</p>
+    <div class="cta"><a class="btn" href="#reserver">Réserver une table</a><a class="btn ghost" href="#menu">Voir la carte</a></div>
+   </div>
+   <figure class="frame">
+    <div class="plates" id="plates" aria-hidden="true"></div>
+    <figcaption>Capitaine braisé, attiéké <b>18 500 FCFA</b></figcaption>
+   </figure>
+  </div>
+  <div class="wrap info">
+   <div><span class="lbl">Adresse</span><p>Rue des Jardins, Cocody, Abidjan</p></div>
+   <div><span class="lbl">Aujourd’hui</span><p class="status" id="open" role="status"><i aria-hidden="true"></i><span>Vérification des horaires…</span></p></div>
+   <div><a class="btn" href="#reserver">Réserver</a></div>
+  </div>
+ </section>
+
+ <section id="plats">
+  <div class="wrap">
+   <div class="sh"><p class="kicker"><b>01</b>Signatures</p><div><h2>Trois plats qui <em>résument la maison</em></h2><p class="sub">Des produits locaux, des cuissons maîtrisées, des sauces préparées chaque matin.</p></div></div>
+   <div class="sig" id="sig"></div>
+  </div>
+ </section>
+
+ <section id="degustation" class="dark">
+  <div class="wrap tast">
+   <div>
+    <div class="sh one"><p class="kicker"><b>02</b>Menu dégustation</p></div>
+    <h2>Cinq temps, <em>un parcours</em></h2>
+    <p class="lead">Un menu imaginé par la cheffe, des fumées du feu de bois à la douceur du cacao ivoirien.</p>
+    <p class="price-big"><b>35 000</b> FCFA <small>par personne · accord boissons sans alcool +8 000</small></p>
+    <div class="steps" id="steps"></div>
+    <a class="btn gold" href="#reserver" data-occasion="Menu dégustation">Réserver la dégustation</a>
+   </div>
+   <div class="tframe"><div class="tplate" id="tplate" aria-hidden="true"></div></div>
+  </div>
+ </section>
+
+ <section id="menu">
+  <div class="wrap">
+   <div class="sh"><p class="kicker"><b>03</b>La carte</p><div><h2>Une carte <em>courte et précise</em></h2></div></div>
+   <div class="filters">
+    <label class="chk"><input type="checkbox" id="veg"> Végétarien</label>
+    <label class="spice">Piment max : <output id="spOut" for="spice">très fort</output><input type="range" id="spice" min="0" max="3" step="1" value="3"></label>
+   </div>
+   <div class="tabs" role="tablist" aria-label="Catégories de la carte" id="tabs"></div>
+   <div class="panel" id="panel" role="tabpanel" tabindex="0"></div>
+   <p class="note">Prix en FCFA, service compris. Signalez vos allergies, nous adaptons.</p>
+  </div>
+ </section>
+
+ <section id="histoire" class="alt">
+  <div class="wrap story">
+   <div>
+    <div class="sh one"><p class="kicker"><b>04</b>La maison</p></div>
+    <blockquote class="rv">« Cuisiner ivoirien, c’est raconter d’où l’on vient. Chaque sauce a une mémoire. »<cite>La cheffe, Ivoire Food</cite></blockquote>
+   </div>
+   <ul class="nums" aria-label="Chiffres clés">
+    <li><b data-n="18">0</b><span>ans de cuisine</span></li>
+    <li><b data-n="25">0</b><span>plats à la carte</span></li>
+    <li><b data-n="12">0</b><span>producteurs partenaires</span></li>
+   </ul>
+  </div>
+ </section>
+
+ <section id="reserver">
+  <div class="wrap split">
+   <div>
+    <div class="sh one"><p class="kicker"><b>05</b>Réservation</p></div>
+    <h2>Réservez <em>votre table</em></h2>
+    <p class="lead">Choisissez votre créneau, nous confirmons par téléphone.</p>
+    <h3 class="hh">Horaires</h3>
+    <table class="hours"><tbody id="hours"></tbody></table>
+    <p class="addr">Rue des Jardins, Cocody, Abidjan<br><a href="tel:+2250700000000">07 00 00 00 00</a> · <a href="https://www.google.com/maps/search/?api=1&amp;query=Cocody+Abidjan" target="_blank" rel="noopener">Itinéraire ↗</a></p>
+   </div>
+   <form id="form" novalidate>
+    <label>Nom complet<input name="nom" autocomplete="name" required><span class="err"></span></label>
+    <label>Téléphone<input name="tel" type="tel" autocomplete="tel" placeholder="07 00 00 00 00" required><span class="err"></span></label>
+    <div class="two">
+     <label>Date<input name="date" type="date" id="date" required><span class="err"></span></label>
+     <label>Heure<select name="heure" id="heure"><option value="">Choisir une date</option></select><span class="err"></span></label>
+    </div>
+    <div class="two">
+     <label>Convives
+      <span class="qty"><button type="button" id="pm" aria-label="Un convive de moins">−</button><output id="pn" aria-live="polite">2</output><button type="button" id="pp" aria-label="Un convive de plus">+</button></span>
+     </label>
+     <label>Occasion
+      <select name="occ" id="occ"><option>Dîner</option><option>Anniversaire</option><option>Repas d’affaires</option><option>Menu dégustation</option></select>
+     </label>
+    </div>
+    <button class="btn full" id="send" type="submit">Réserver ma table</button>
+    <div class="msg" id="msg" role="status" tabindex="-1"></div>
+   </form>
+  </div>
+ </section>
+</main>
+
+<footer>
+ <div class="wrap fgrid">
+  <div><a class="logo" href="#top">Ivoire<span>Food</span></a><p>Cuisine ivoirienne contemporaine.</p></div>
+  <div><span class="lbl">Contact</span><p>Rue des Jardins, Cocody<br>Abidjan, Côte d’Ivoire<br><a href="tel:+2250700000000">07 00 00 00 00</a></p></div>
+  <div><span class="lbl">Navigation</span><p><a href="#menu">La carte</a><br><a href="#degustation">Dégustation</a><br><a href="#reserver">Réserver</a></p></div>
+ </div>
+ <div class="wrap legal"><p>© 2026 Ivoire Food. Site de démonstration : le restaurant, l’adresse et les prix sont fictifs.</p></div>
+</footer>
+<script>
+/* ===== Données (à personnaliser) ===== */
+const HRS = { 0: [["12:00", "16:00"]], 1: null, 2: null, 3: null, 4: null, 5: null, 6: null };
+const SERVICE = [["12:00", "15:00"], ["19:00", "23:00"]];
+[2, 3, 4, 5, 6].forEach(d => HRS[d] = SERVICE);
+const DAYS = ["dimanche", "lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi"];
+const MENU = {
+ "Entrées": [
+  { n: "Alloco, sauce tomate fumée", p: 6500, d: "Plantain doré, sauce tomate au piment fumé.", s: 1, v: 1 },
+  { n: "Beignets de crevettes", p: 8500, d: "Crevettes de la lagune, mayonnaise au gingembre.", s: 0 },
+  { n: "Velouté de gombo", p: 7500, d: "Gombo, crevettes rôties et huile de palme.", s: 1 },
+  { n: "Salade d’avocat, mangue verte", p: 6000, d: "Avocat, mangue verte, oignon rouge, citron vert.", s: 0, v: 1 }
+ ],
+ "Plats": [
+  { n: "Capitaine braisé, attiéké", p: 18500, d: "Capitaine mariné, grillé au charbon, attiéké et oignons confits.", s: 2 },
+  { n: "Kédjénou de pintade", p: 17000, d: "Pintade mijotée à l’étouffée en jarre de terre, légumes du marché.", s: 2 },
+  { n: "Foutou banane, sauce graine", p: 15500, d: "Foutou pilé minute, sauce graine de palme et viande fumée.", s: 1 },
+  { n: "Garba revisité", p: 12500, d: "Thon mi-cuit, attiéké, piment frais et oignons marinés.", s: 2 },
+  { n: "Placali, sauce gombo", p: 16000, d: "Placali de manioc, sauce gombo et fruits de mer.", s: 1 },
+  { n: "Riz gras aux légumes", p: 11000, d: "Riz parfumé à la tomate et aux épices, légumes de saison.", s: 0, v: 1 }
+ ],
+ "Accompagnements": [
+  { n: "Attiéké", p: 2500, d: "Semoule de manioc fermentée, fraîche du jour.", s: 0, v: 1 },
+  { n: "Plantain braisé", p: 3000, d: "Braisé au charbon, fleur de sel.", s: 0, v: 1 },
+  { n: "Riz parfumé", p: 2000, d: "Riz long grain à la vapeur.", s: 0, v: 1 },
+  { n: "Piment frais maison", p: 1000, d: "Pilé chaque matin. À manier avec respect.", s: 3, v: 1 }
+ ],
+ "Boissons": [
+  { n: "Bissap infusé à la menthe", p: 3500, d: "Fleurs d’hibiscus, menthe fraîche.", s: 0, v: 1 },
+  { n: "Gnamakoudji", p: 3500, d: "Jus de gingembre frais, citron, ananas.", s: 1, v: 1 },
+  { n: "Jus de bouye", p: 4000, d: "Fruit du baobab, onctueux et acidulé.", s: 0, v: 1 },
+  { n: "Eau minérale", p: 1500, d: "Plate ou gazeuse, 75 cl.", s: 0, v: 1 }
+ ],
+ "Desserts": [
+  { n: "Chocolat de Côte d’Ivoire", p: 6500, d: "Fondant de cacao ivoirien, éclats de noisette.", s: 0, v: 1 },
+  { n: "Salade de fruits tropicaux", p: 5500, d: "Mangue, ananas, papaye, sirop de citronnelle.", s: 0, v: 1 },
+  { n: "Gâteau de banane", p: 6000, d: "Banane mûre rôtie, glace à la noix de coco.", s: 0, v: 1 }
+ ]
+};
+const SIG = [
+ { k: "braise", n: "Capitaine braisé", p: "18 500", d: "Le poisson du feu de bois, servi avec son attiéké.", i: ["Capitaine", "Attiéké", "Oignons confits", "Piment", "Citron vert"] },
+ { k: "kedjenou", n: "Kédjénou de pintade", p: "17 000", d: "Cuit lentement à l’étouffée, dans sa jarre.", i: ["Pintade", "Tomate", "Gingembre", "Aubergine", "Piment"] },
+ { k: "foutou", n: "Foutou, sauce graine", p: "15 500", d: "La sauce de palme, profonde et fumée.", i: ["Banane plantain", "Manioc", "Graine de palme", "Viande fumée", "Poisson séché"] }
+];
+const STEPS = [
+ ["Alloco, sauce tomate fumée", "Plantain doré servi en bouchée, pour ouvrir l’appétit."],
+ ["Velouté de gombo", "Un velouté soyeux de gombo et crevettes rôties."],
+ ["Capitaine braisé", "Le poisson du feu de bois, attiéké et oignons confits."],
+ ["Kédjénou de pintade", "La pintade mijotée en jarre, parfumée au gingembre."],
+ ["Chocolat de Côte d’Ivoire", "Un fondant de cacao ivoirien pour conclure."]
+];
+
+/* ===== Outils ===== */
+const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const pad = n => String(n).padStart(2, "0"), F = n => n.toLocaleString("fr-FR");
+const root = document.documentElement;
+const calm = matchMedia("(prefers-reduced-motion:reduce)").matches;
+const store = { get(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }, set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} } };
+const toMin = s => { const [h, m] = s.split(":").map(Number); return h * 60 + m; };
+const fmt = m => `${Math.floor(m / 60)}h${m % 60 ? pad(m % 60) : ""}`;
+const fmtS = m => `${pad(Math.floor(m / 60))}h${pad(m % 60)}`;
+const abj = () => new Date(new Date().toLocaleString("en-US", { timeZone: "Africa/Abidjan" }));
+
+/* ===== Thème jour / soir ===== */
+const saved = store.get("if-theme"); if (saved) root.dataset.theme = saved;
+$("#theme").onclick = () => {
+ const cur = root.dataset.theme || (matchMedia("(prefers-color-scheme:dark)").matches ? "dark" : "light");
+ const n = cur === "dark" ? "light" : "dark"; root.dataset.theme = n; store.set("if-theme", n);
+};
+
+/* ===== Menu mobile ===== */
+const nav = $("#nav"), mb = $("#menuBtn");
+const setMenu = o => { nav.classList.toggle("open", o); mb.setAttribute("aria-expanded", o); mb.textContent = o ? "✕" : "☰"; };
+mb.onclick = () => setMenu(!nav.classList.contains("open"));
+nav.addEventListener("click", e => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", e => { if (e.key === "Escape") setMenu(false); });
+
+/* ===== Assiettes illustrées (SVG) ===== */
+const PL = '<circle cx="150" cy="150" r="140" fill="#fffaf0"/><circle cx="150" cy="150" r="118" fill="#efe3c9"/>';
+const ART = {
+ braise: ["#1c2722", `${PL}<g transform="rotate(-22 150 140)"><ellipse cx="145" cy="140" rx="82" ry="32" fill="#8c4a1e"/><path d="M225 140 262 112v56Z" fill="#8c4a1e"/><path d="M95 118v44M120 112v56M145 110v60M170 112v56M195 118v44" stroke="#4a230c" stroke-width="5" stroke-linecap="round"/><circle cx="82" cy="136" r="5" fill="#fff"/></g><circle cx="175" cy="208" r="40" fill="#f6e8b4"/><g fill="#e2cf86"><circle cx="160" cy="196" r="3"/><circle cx="178" cy="204" r="3"/><circle cx="190" cy="220" r="3"/><circle cx="165" cy="222" r="3"/></g><circle cx="80" cy="212" r="19" fill="#f4c542"/><circle cx="80" cy="212" r="11" fill="#f9dc7a"/><circle cx="232" cy="190" r="14" fill="#d63a2a"/>`],
+ kedjenou: ["#2b211b", `${PL}<path d="M70 140h160c0 60-35 98-80 98s-80-38-80-98Z" fill="#9a4f26"/><ellipse cx="150" cy="140" rx="80" ry="20" fill="#5a2c12"/><ellipse cx="150" cy="140" rx="68" ry="14" fill="#c6531d"/><path d="M120 105c-10-14 10-22 0-38M155 105c-10-14 10-22 0-38M190 105c-10-14 10-22 0-38" stroke="#fff" stroke-opacity=".75" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="135" cy="138" r="6" fill="#e9b872"/><circle cx="168" cy="142" r="6" fill="#5c8a3a"/>`],
+ foutou: ["#2b2019", `${PL}<circle cx="118" cy="140" r="40" fill="#fff8e6" stroke="#e6d8b4" stroke-width="3"/><circle cx="182" cy="120" r="32" fill="#fff8e6" stroke="#e6d8b4" stroke-width="3"/><ellipse cx="172" cy="208" rx="66" ry="32" fill="#a83e12"/><ellipse cx="172" cy="203" rx="56" ry="23" fill="#e0702a"/><g fill="#5c8a3a"><circle cx="160" cy="200" r="4"/><circle cx="184" cy="206" r="4"/></g>`],
+ alloco: ["#2d271b", `${PL}<g fill="#f0b429" stroke="#b5701d" stroke-width="4"><ellipse cx="110" cy="115" rx="34" ry="18" transform="rotate(-25 110 115)"/><ellipse cx="180" cy="110" rx="34" ry="18" transform="rotate(15 180 110)"/><ellipse cx="140" cy="165" rx="36" ry="19" transform="rotate(-8 140 165)"/><ellipse cx="205" cy="170" rx="30" ry="16" transform="rotate(30 205 170)"/><ellipse cx="100" cy="190" rx="30" ry="16" transform="rotate(20 100 190)"/></g><circle cx="165" cy="215" r="14" fill="#c4501a"/>`],
+ veloute: ["#1f2a1b", `${PL}<circle cx="150" cy="150" r="88" fill="#fffaf0" stroke="#d9c9a3" stroke-width="4"/><circle cx="150" cy="150" r="72" fill="#7a8f3a"/><path d="M100 150q50-50 100 0" stroke="#fffaf0" stroke-width="6" fill="none" stroke-linecap="round"/><g fill="#f0907a"><ellipse cx="130" cy="170" rx="14" ry="8"/><ellipse cx="172" cy="172" rx="14" ry="8"/></g>`],
+ chocolat: ["#1f1713", `${PL}<circle cx="150" cy="150" r="74" fill="#3a1f12"/><circle cx="150" cy="150" r="60" fill="#522b17"/><g fill="#d8aa4e"><circle cx="128" cy="130" r="5"/><circle cx="170" cy="120" r="4"/><circle cx="178" cy="166" r="6"/></g><path d="M110 178q20 14 40 0" stroke="#e0702a" stroke-width="5" fill="none" stroke-linecap="round"/>`]
+};
+const art = k => `<svg viewBox="0 0 300 300" aria-hidden="true"><rect width="300" height="300" fill="${ART[k][0]}"/>${ART[k][1]}</svg>`;
+
+/* ===== Accueil : assiettes, statut, horaires ===== */
+$("#plates").innerHTML = `<div class="plate">${art("braise")}</div>`;
+function status() {
+ const d = abj(), day = d.getDay(), now = d.getHours() * 60 + d.getMinutes(), el = $("#open"), txt = el.querySelector("span");
+ const w = (HRS[day] || []).find(([o, c]) => now >= toMin(o) && now < toMin(c));
+ if (w) { el.className = "status on"; txt.textContent = "Ouvert · service jusqu’à " + fmt(toMin(w[1])); return; }
+ for (let i = 0; i < 8; i++) {
+  const dd = (day + i) % 7, nx = (HRS[dd] || []).find(([o]) => i > 0 || now < toMin(o));
+  if (nx) { el.className = "status off"; txt.textContent = "Fermé · ouvre " + (i === 0 ? "aujourd’hui" : i === 1 ? "demain" : DAYS[dd]) + " à " + fmt(toMin(nx[0])); return; }
+ }
+}
+status(); setInterval(status, 60000);
+const today = abj().getDay();
+$("#hours").innerHTML = [1, 2, 3, 4, 5, 6, 0].map(d => `<tr${d === today ? ' aria-current="true"' : ""}><td>${DAYS[d][0].toUpperCase() + DAYS[d].slice(1)}</td><td>${HRS[d] ? HRS[d].map(([o, c]) => fmt(toMin(o)) + " – " + fmt(toMin(c))).join(" · ") : "Fermé"}</td></tr>`).join("");
+
+/* ===== Plats signature ===== */
+$("#sig").innerHTML = SIG.map((s, i) => `<article class="dish rv"><div class="pl">${art(s.k)}</div><div class="top"><h3>${s.n}</h3><span class="pr">${s.p} FCFA</span></div><p>${s.d}</p><button class="more" type="button" aria-expanded="false" aria-controls="ing${i}">Ingrédients</button><div class="ing" id="ing${i}"><div><ul>${s.i.map(x => `<li>${x}</li>`).join("")}</ul></div></div></article>`).join("");
+$("#sig").addEventListener("click", e => {
+ const b = e.target.closest(".more"); if (!b) return;
+ const open = b.getAttribute("aria-expanded") !== "true";
+ b.setAttribute("aria-expanded", open); $("#" + b.getAttribute("aria-controls")).classList.toggle("open", open);
+});
+
+/* ===== Dégustation ===== */
+$("#steps").innerHTML = STEPS.map((s, i) => `<details name="menu"><summary><span>0${i + 1}</span>${s[0]}</summary><p>${s[1]}</p></details>`).join("");
+$("#tplate").innerHTML = art("chocolat");
+document.addEventListener("click", e => {
+ const a = e.target.closest("[data-occasion]"); if (a) $("#occ").value = a.dataset.occasion;
+});
+
+/* ===== La carte : onglets et filtres ===== */
+const TABS = Object.keys(MENU), SP = ["doux", "moyen", "fort", "très fort"];
+let tab = 0, veg = false, sp = 3;
+function paintTabs() { $("#tabs").innerHTML = TABS.map((t, i) => `<button type="button" role="tab" id="t${i}" aria-selected="${i === tab}" aria-controls="panel" tabindex="${i === tab ? 0 : -1}" data-i="${i}">${t}</button>`).join(""); }
+function paintPanel() {
+ const items = MENU[TABS[tab]].filter(x => (!veg || x.v) && x.s <= sp);
+ $("#panel").setAttribute("aria-labelledby", "t" + tab);
+ $("#panel").innerHTML = `<ul class="items">${items.length ? items.map(x => `<li><div class="row"><h3>${x.n}</h3><span class="dots" aria-hidden="true"></span><b>${F(x.p)}</b></div><p>${x.d}</p><span class="tags">${x.v ? "<em>Végétarien</em>" : ""}${x.s ? `<span role="img" aria-label="Piment : niveau ${x.s}">${"🌶".repeat(x.s)}</span>` : ""}</span></li>`).join("") : '<li class="none">Aucun plat dans cette catégorie avec ces filtres.</li>'}</ul>`;
+}
+function selectTab(i) { tab = i; paintTabs(); paintPanel(); $("#t" + i).focus(); }
+$("#tabs").addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) selectTab(+b.dataset.i); });
+$("#tabs").addEventListener("keydown", e => {
+ const k = { ArrowRight: 1, ArrowLeft: -1 }[e.key]; if (k) { e.preventDefault(); selectTab((tab + k + TABS.length) % TABS.length); }
+ if (e.key === "Home") selectTab(0); if (e.key === "End") selectTab(TABS.length - 1);
+});
+$("#veg").onchange = e => { veg = e.target.checked; paintPanel(); };
+$("#spice").oninput = e => { sp = +e.target.value; $("#spOut").textContent = SP[sp]; paintPanel(); };
+paintTabs(); paintPanel();
+
+/* ===== Réservation ===== */
+const form = $("#form"), msg = $("#msg"), dateEl = $("#date"), heure = $("#heure");
+const t0 = abj(), iso = `${t0.getFullYear()}-${pad(t0.getMonth() + 1)}-${pad(t0.getDate())}`;
+dateEl.min = iso;
+let pn = 2;
+$("#pm").onclick = () => { pn = Math.max(1, pn - 1); $("#pn").textContent = pn; };
+$("#pp").onclick = () => { pn = Math.min(12, pn + 1); $("#pn").textContent = pn; };
+const slotsOf = day => { const o = []; (HRS[day] || []).forEach(([a, c]) => { for (let m = toMin(a); m <= toMin(c) - 60; m += 30) o.push(m); }); return o; };
+const setErr = (el, t) => { el.parentElement.querySelector(".err").textContent = t || ""; el.setAttribute("aria-invalid", !!t); };
+dateEl.addEventListener("change", () => {
+ if (!dateEl.value) return;
+ const day = new Date(dateEl.value + "T12:00:00").getDay(), s = slotsOf(day);
+ heure.innerHTML = s.length ? '<option value="">Choisir…</option>' + s.map(m => `<option>${fmtS(m)}</option>`).join("") : '<option value="">Fermé ce jour</option>';
+ heure.disabled = !s.length;
+ setErr(dateEl, s.length ? "" : "Nous sommes fermés ce jour-là.");
+});
+const R = {
+ nom: el => el.value.trim().length > 1 || "Indiquez votre nom.",
+ tel: el => /^[+0-9 ]{8,16}$/.test(el.value.trim()) || "Entrez un numéro valide.",
+ date: el => !el.value ? "Choisissez une date." : el.value < iso ? "Cette date est passée." : !slotsOf(new Date(el.value + "T12:00:00").getDay()).length ? "Nous sommes fermés ce jour-là." : true,
+ heure: el => !!el.value || "Choisissez une heure."
+};
+form.addEventListener("submit", e => {
+ e.preventDefault(); msg.className = "msg"; let ok = true;
+ for (const k in R) { const el = form.elements[k], r = R[k](el); setErr(el, r === true ? "" : r); if (r !== true && ok) { el.focus(); ok = false; } }
+ if (!ok) return;
+ const b = $("#send"); b.disabled = true; b.textContent = "Envoi en cours…";
+ setTimeout(() => {
+  b.disabled = false; b.textContent = "Réserver ma table";
+  if (!navigator.onLine) { msg.textContent = "Connexion perdue. Vérifiez votre réseau et réessayez."; msg.className = "msg show bad"; return; }
+  const d = new Date(dateEl.value + "T12:00:00").toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
+  msg.innerHTML = `<b>Demande reçue, merci !</b><span></span>`;
+  msg.querySelector("span").textContent = `Réf. IF-${Math.floor(10000 + Math.random() * 90000)} · ${pn} convive${pn > 1 ? "s" : ""}, ${d} à ${heure.value}. Nous vous appelons au ${form.elements.tel.value} pour confirmer.${pn > 8 ? " Pour un grand groupe, nous organisons la table avec vous." : ""}`;
+  msg.className = "msg show"; msg.focus(); form.reset(); pn = 2; $("#pn").textContent = pn; heure.innerHTML = '<option value="">Choisir une date</option>'; heure.disabled = false;
+ }, 1100);
+});
+
+/* ===== Apparitions et compteurs ===== */
+const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add("in"); io.unobserve(x.target); } }), { threshold: .15 });
+$$(".rv").forEach(el => io.observe(el));
+const co = new IntersectionObserver(es => es.forEach(x => {
+ if (!x.isIntersecting) return; co.unobserve(x.target);
+ const n = +x.target.dataset.n; if (calm) { x.target.textContent = n; return; }
+ const t0 = performance.now(); (function f(t) { const k = Math.min(1, (t - t0) / 1400); x.target.textContent = Math.round(n * (1 - Math.pow(1 - k, 3))); if (k < 1) requestAnimationFrame(f); })(t0);
+}), { threshold: .6 });
+$$("[data-n]").forEach(el => co.observe(el));
+</script>
+</body>
+</html>
